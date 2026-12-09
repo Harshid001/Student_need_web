@@ -44,7 +44,7 @@ export async function callOpenRouter(messages, { maxTokens = 320, temperature = 
         "Content-Type": "application/json",
         "HTTP-Referer":
           process.env.NEXT_PUBLIC_APP_URL?.trim() ||
-          "https://github.com/jalpatel2646/CampusCart-next.js",
+          "https://github.com/Harshid001/Student_need_web",
         "X-Title": "CampusCart",
       },
       body: JSON.stringify({

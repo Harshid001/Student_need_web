@@ -11,8 +11,8 @@ export const SITE = {
     "A student marketplace for buying, selling, giving away, and swapping second-hand textbooks, electronics, furniture, and hostel essentials on campus.",
   url: rawUrl.replace(/\/+$/, ""),
   copyrightYear: 2026,
-  repository: "https://github.com/jalpatel2646/CampusCart-next.js",
-  issues: "https://github.com/jalpatel2646/CampusCart-next.js/issues",
+  repository: "https://github.com/Harshid001/Student_need_web",
+  issues: "https://github.com/Harshid001/Student_need_web/issues",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
 };
 
