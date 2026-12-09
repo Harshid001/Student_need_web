@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -32,7 +32,7 @@ async function ListingsContent({ sellerId }) {
 
   if (listings.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <EmptyState
           icon={ListChecks}
           title="No listings yet"
@@ -50,7 +50,7 @@ async function ListingsContent({ sellerId }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[var(--color-text-secondary)]">
+        <p className="text-sm font-medium text-[var(--color-text-secondary)]">
           {metrics.activeListings} active · {metrics.inactiveListings} inactive ·{" "}
           {metrics.soldListings} sold
         </p>
@@ -59,7 +59,7 @@ async function ListingsContent({ sellerId }) {
         </Button>
       </div>
 
-      <ul className="mt-4 divide-y divide-[var(--color-border)] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <ul className="mt-4 divide-y divide-[var(--color-border)] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] shadow-[var(--shadow-card)]">
         {listings.map((listing) => {
           const cover = listing.images?.[0];
 
@@ -67,7 +67,7 @@ async function ListingsContent({ sellerId }) {
             <li key={listing._id} className="p-4 sm:p-5">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
                 <div className="flex min-w-0 flex-1 items-center gap-4">
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
                     {cover ? (
                       <Image
                         src={cover}
@@ -127,7 +127,7 @@ function ListingsSkeleton() {
       <Skeleton className="h-5 w-64" />
       <div className="mt-4 space-y-3">
         {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-28 rounded-xl" />
+          <Skeleton key={index} className="h-28 rounded-2xl" />
         ))}
       </div>
     </div>

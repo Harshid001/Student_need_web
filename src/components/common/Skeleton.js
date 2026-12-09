@@ -7,15 +7,15 @@ export function Skeleton({ className, rounded = "md", ...props }) {
   const radii = {
     none: "rounded-none",
     sm: "rounded-sm",
-    md: "rounded-md",
-    lg: "rounded-lg",
-    xl: "rounded-xl",
+    md: "rounded-lg",
+    lg: "rounded-xl",
+    xl: "rounded-2xl",
     full: "rounded-full",
   };
 
   return (
     <div
-      className={cn("animate-skeleton", radii[rounded], className)}
+      className={cn("animate-skeleton", radii[rounded] ?? radii.md, className)}
       aria-hidden="true"
       {...props}
     />
@@ -27,14 +27,14 @@ export function Skeleton({ className, rounded = "md", ...props }) {
  */
 export function ProductCardSkeleton() {
   return (
-    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] overflow-hidden">
-      <Skeleton className="h-48 w-full rounded-none" />
-      <div className="p-4 space-y-3">
-        <Skeleton className="h-4 w-3/4" />
+    <div className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <Skeleton className="aspect-4/3 w-full rounded-none" />
+      <div className="space-y-3 p-4">
         <Skeleton className="h-3 w-1/2" />
+        <Skeleton className="h-4 w-4/5" />
         <div className="flex items-center justify-between pt-2">
           <Skeleton className="h-5 w-20" />
-          <Skeleton className="h-6 w-6 rounded-full" />
+          <Skeleton className="h-6 w-16 rounded-full" />
         </div>
       </div>
     </div>

@@ -25,16 +25,16 @@ export default async function BuyerEnquiriesPage() {
     <PageContainer>
       <Breadcrumb items={[{ label: "My enquiries" }]} />
 
-      <header className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+      <header className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
           Buyer inbox
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
           My enquiries
         </h1>
-        <p className="mt-3 text-sm text-[var(--color-text-secondary)] sm:text-base">
-          Every enquiry and offer you send appears here, along with the seller’s
-          response. Newest first.
+        <p className="mt-2 max-w-2xl text-sm text-[var(--color-text-secondary)] sm:text-base">
+          Every enquiry and offer you send appears here, along with the seller&apos;s response.
+          Newest first.
         </p>
       </header>
 
@@ -55,7 +55,7 @@ async function EnquiriesContent({ sellerId }) {
       <MarkAllSeenOnMount />
 
       {items.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
+        <div className="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
           <EmptyState
             icon={MessageSquareText}
             title="No enquiries yet"
@@ -69,7 +69,7 @@ async function EnquiriesContent({ sellerId }) {
         </div>
       ) : (
         <div>
-          <p className="text-sm text-[var(--color-text-secondary)]">
+          <p className="text-sm font-medium text-[var(--color-text-secondary)]">
             {items.length} outgoing {items.length === 1 ? "enquiry" : "enquiries"}
           </p>
           <ul className="mt-4 space-y-3">
@@ -89,7 +89,7 @@ function EnquiriesSkeleton() {
       <Skeleton className="h-5 w-40" />
       <div className="mt-4 space-y-3">
         {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-36 rounded-xl" />
+          <Skeleton key={index} className="h-36 rounded-2xl" />
         ))}
       </div>
     </div>

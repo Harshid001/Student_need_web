@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarDays, Mail, Phone, ShieldCheck } from "lucide-react";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
@@ -56,22 +56,24 @@ function SellerProfileContent({ data }) {
         ]}
       />
 
-      <header className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+      <header className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 shadow-[var(--shadow-card)] sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-4">
             <span
               aria-hidden="true"
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-lg font-semibold text-[var(--color-primary)]"
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] font-editorial text-xl font-semibold text-[var(--color-primary-hover)]"
             >
               {initials(seller.name)}
             </span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-                Seller
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
+                Student seller storefront
               </p>
-              <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{seller.name}</h1>
-              <p className="mt-1 flex items-center gap-1.5 text-xs text-[var(--color-text-secondary)]">
-                <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+              <h1 className="mt-1 font-editorial text-2xl font-semibold tracking-tight sm:text-3xl">
+                {seller.name}
+              </h1>
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--color-text-secondary)]">
+                <CalendarDays className="h-3.5 w-3.5 text-[var(--color-primary)]" aria-hidden="true" />
                 Member since {formatListedDateLong(seller.createdAt)}
               </p>
             </div>
@@ -85,33 +87,33 @@ function SellerProfileContent({ data }) {
         </div>
 
         <dl className="mt-6 grid gap-4 border-t border-[var(--color-border)] pt-5 sm:grid-cols-3">
-          <div>
-            <dt className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
+          <div className="rounded-2xl bg-[var(--color-bg-main)] px-4 py-3">
+            <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
               Active listings
             </dt>
-            <dd className="mt-1 text-xl font-bold text-[var(--color-text-primary)]">
+            <dd className="mt-1 font-editorial text-2xl font-semibold text-[var(--color-text-primary)]">
               {activeListings.length}
             </dd>
           </div>
-          <div>
-            <dt className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
+          <div className="rounded-2xl bg-[var(--color-bg-main)] px-4 py-3">
+            <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
               Past listings
             </dt>
-            <dd className="mt-1 text-xl font-bold text-[var(--color-text-primary)]">
+            <dd className="mt-1 font-editorial text-2xl font-semibold text-[var(--color-text-primary)]">
               {history.length}
             </dd>
           </div>
-          <div>
-            <dt className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-              Contact
+          <div className="rounded-2xl bg-[var(--color-bg-main)] px-4 py-3">
+            <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
+              Direct contact
             </dt>
-            <dd className="mt-1 flex flex-col gap-1 text-sm text-[var(--color-text-secondary)]">
+            <dd className="mt-1.5 flex flex-col gap-1 text-sm text-[var(--color-text-secondary)]">
               {showEmail && seller.email && (
                 <a
                   href={`mailto:${seller.email}`}
                   className="inline-flex items-center gap-1.5 break-all transition-colors duration-150 hover:text-[var(--color-primary)]"
                 >
-                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--color-primary)]" aria-hidden="true" />
                   {seller.email}
                 </a>
               )}
@@ -120,7 +122,7 @@ function SellerProfileContent({ data }) {
                   href={`tel:${seller.phone.replace(/\s+/g, "")}`}
                   className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-[var(--color-primary)]"
                 >
-                  <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[var(--color-primary)]" aria-hidden="true" />
                   {seller.phone}
                 </a>
               )}
@@ -129,8 +131,8 @@ function SellerProfileContent({ data }) {
           </div>
         </dl>
 
-        <p className="mt-5 flex items-start gap-2 rounded-lg bg-[var(--color-bg-main)] px-3 py-2 text-xs text-[var(--color-text-secondary)]">
-          <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-success)]" aria-hidden="true" />
+        <p className="mt-5 flex items-start gap-2 rounded-xl border border-[var(--color-border)]/60 bg-[var(--color-bg-warm-tint)] px-4 py-2.5 text-xs text-[var(--color-text-secondary)]">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-success)]" aria-hidden="true" />
           Meet in a public campus spot and inspect items before paying. CampusCart does not
           process payments.
         </p>
@@ -138,13 +140,14 @@ function SellerProfileContent({ data }) {
 
       <section className="mt-10">
         <SectionHeading
+          eyebrow="Available now"
           title="Current listings"
           subtitle={`Items ${seller.name} has available right now.`}
         />
         {activeListings.length > 0 ? (
           <ListingGrid listings={activeListings} columns="three" className="mt-6" priorityCount={3} />
         ) : (
-          <div className="mt-6 rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
+          <div className="mt-6 rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
             <EmptyState
               title="No active listings"
               description={`${seller.name} has no available items at the moment. Check back later or browse the marketplace.`}
@@ -164,10 +167,10 @@ function SellerProfileContent({ data }) {
             title="Listing history"
             subtitle="Items that were sold or taken down."
           />
-          <ul className="mt-5 divide-y divide-[var(--color-border)] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+          <ul className="mt-5 divide-y divide-[var(--color-border)] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
             {history.map((listing) => {
               const row = (
-                <div className="flex items-center gap-4 px-4 py-3 transition-colors duration-150 sm:px-5">
+                <div className="flex items-center gap-4 px-5 py-3.5 transition-colors duration-150">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-[var(--color-text-primary)]">
                       {listing.name}
@@ -201,5 +204,3 @@ function SellerProfileContent({ data }) {
     </>
   );
 }
-
-

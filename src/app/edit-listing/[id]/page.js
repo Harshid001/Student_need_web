@@ -1,4 +1,4 @@
-﻿import { notFound, redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ListingForm } from "@/components/listings/ListingForm";
@@ -42,12 +42,14 @@ export default async function EditListingPage({ params }) {
       />
 
       <div className="mx-auto max-w-3xl">
-        <header className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+        <header className="mb-8 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
             Edit listing
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{serialized.name}</h1>
-          <p className="mt-3 text-sm text-[var(--color-text-secondary)] sm:text-base">
+          <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
+            {serialized.name}
+          </h1>
+          <p className="mt-2 text-sm text-[var(--color-text-secondary)] sm:text-base">
             Update the price, description, or photos. Changes appear on the marketplace right away.
           </p>
         </header>

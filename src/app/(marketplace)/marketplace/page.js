@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Suspense } from "react";
 import { RotateCcw, SearchX } from "lucide-react";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
@@ -24,16 +24,16 @@ export default function MarketplacePage({ searchParams }) {
     <PageContainer>
       <Breadcrumb items={[{ label: "Marketplace" }]} />
 
-      <header className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+      <header className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
           Campus marketplace
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[var(--color-text-primary)] sm:text-4xl">
           Find it used. Pay less. Keep it on campus.
         </h1>
-        <p className="mt-3 text-sm text-[var(--color-text-secondary)] sm:text-base">
-          Every listing comes from a student nearby — no shipping, no middlemen. Search,
-          filter, and message the seller directly.
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
+          Every listing comes from a student nearby — zero shipping, zero middlemen. Search,
+          filter by building or condition, and message the seller directly.
         </p>
       </header>
 
@@ -71,7 +71,7 @@ async function MarketplaceResults({ searchParams }) {
           <Pagination page={result.page} totalPages={result.totalPages} searchParams={rawParams} />
         </>
       ) : (
-        <div className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
+        <div className="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
           <EmptyState
             icon={SearchX}
             title="Nothing matches those filters"
@@ -93,16 +93,10 @@ async function MarketplaceResults({ searchParams }) {
 function MarketplaceFallback() {
   return (
     <div>
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <Skeleton className="h-11 w-full rounded-lg md:max-w-md" />
-        <div className="flex items-center gap-2">
-          <Skeleton className="h-11 w-24 rounded-lg lg:hidden" />
-          <Skeleton className="h-11 w-44 rounded-lg" />
-        </div>
-      </div>
+      <Skeleton className="h-16 w-full rounded-2xl" />
 
-      <div className="mt-6 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-8">
-        <Skeleton className="mb-6 hidden h-[460px] rounded-xl lg:mb-0 lg:block" />
+      <div className="mt-6 lg:grid lg:grid-cols-[272px_minmax(0,1fr)] lg:items-start lg:gap-8">
+        <Skeleton className="mb-6 hidden h-[460px] rounded-2xl lg:mb-0 lg:block" />
         <div>
           <Skeleton className="mb-4 h-4 w-40" />
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">

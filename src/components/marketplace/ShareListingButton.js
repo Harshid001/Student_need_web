@@ -11,7 +11,6 @@ const MARGIN_MODULES = 4;
 const CELL_PX = 8;
 const PNG_SCALE = 16;
 
-/** Builds the QR matrix once per URL, shared by the inline SVG and canvas. */
 function useQrMatrix(url) {
   return useMemo(() => {
     const qr = QRCode(0, "M");
@@ -40,7 +39,6 @@ function slugify(value) {
   return slug || "listing";
 }
 
-/** Detect native Web Share support without hydration mismatch. */
 const subscribeNoop = () => () => {};
 const getShareSnapshot = () =>
   typeof navigator !== "undefined" && typeof navigator.share === "function";
@@ -67,7 +65,6 @@ export function ShareListingButton({ url, title }) {
       toast.success("Link copied to clipboard");
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Older browsers without the clipboard API fall back to execCommand.
       try {
         const textarea = document.createElement("textarea");
         textarea.value = url;
@@ -104,7 +101,7 @@ export function ShareListingButton({ url, title }) {
 
     context.fillStyle = "#ffffff";
     context.fillRect(0, 0, pixelSize, pixelSize);
-    context.fillStyle = "#111827";
+    context.fillStyle = "#1e1b18";
 
     for (let row = 0; row < moduleCount; row += 1) {
       for (let col = 0; col < moduleCount; col += 1) {
@@ -127,9 +124,8 @@ export function ShareListingButton({ url, title }) {
 
   async function nativeShare() {
     try {
-      await navigator.share({ title, text: `Check out this listing on CampusCart`, url });
+      await navigator.share({ title, text: "Check out this listing on CampusCart", url });
     } catch (error) {
-      // Not fatal — the user may have dismissed the share sheet.
       if (error?.name !== "AbortError") {
         toast.error(error?.message || "Could not open the share sheet");
       }
@@ -169,7 +165,7 @@ export function ShareListingButton({ url, title }) {
         open={open}
         onClose={() => setOpen(false)}
         title="Share this listing"
-        description="Drop it on a poster, the hostel noticeboard, or a group chat — scan to open."
+        description="Drop it on a hostel noticeboard or campus group chat — scan to open."
         size="sm"
       >
         <div className="flex flex-col items-center">
@@ -180,7 +176,7 @@ export function ShareListingButton({ url, title }) {
               width={size}
               height={size}
               viewBox={`0 0 ${totalModules * CELL_PX} ${totalModules * CELL_PX}`}
-              fill="#111827"
+              fill="#1e1b18"
               shapeRendering="crispEdges"
             >
               <rect width="100%" height="100%" fill="#ffffff" />
@@ -188,11 +184,11 @@ export function ShareListingButton({ url, title }) {
             </svg>
           </div>
 
-          <p className="mt-4 w-full truncate rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-3 py-2 text-center text-xs text-[var(--color-text-secondary)]">
+          <p className="mt-4 w-full truncate rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-3 py-2 text-center text-xs text-[var(--color-text-secondary)]">
             {url}
           </p>
 
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
             <Button
               type="button"
               variant={copied ? "success" : "outline"}

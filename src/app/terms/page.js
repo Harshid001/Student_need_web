@@ -11,10 +11,10 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
         Legal
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{TITLE}</h1>
+      <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">{TITLE}</h1>
       <p className="mt-2 text-sm text-[var(--color-text-secondary)]">Last updated: {UPDATED}</p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-[var(--color-text-secondary)]">

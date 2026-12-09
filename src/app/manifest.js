@@ -7,8 +7,8 @@ export default function manifest() {
     description: SITE.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f6f0",
-    theme_color: "#173d32",
+    background_color: "#fbf8f3",
+    theme_color: "#b84a2e",
     icons: [
       {
         src: "/icon-192.png",

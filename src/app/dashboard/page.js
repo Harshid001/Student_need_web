@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import {
@@ -79,15 +79,17 @@ async function DashboardContent({ sellerId }) {
               <Link
                 key={card.label}
                 href={card.href}
-                className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)] transition-colors duration-150 hover:border-[var(--color-border-hover)]"
+                className="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--color-border-hover)] hover:shadow-[var(--shadow-card-hover)]"
               >
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
                     {card.label}
                   </p>
-                  <Icon className="h-4 w-4 text-[var(--color-text-muted)]" aria-hidden="true" />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
                 </div>
-                <p className="mt-2 text-3xl font-bold tracking-tight text-[var(--color-text-primary)]">
+                <p className="mt-3 font-editorial text-3xl font-semibold tracking-tight text-[var(--color-text-primary)]">
                   {card.value}
                 </p>
                 <p className="mt-1 text-xs text-[var(--color-text-secondary)]">{card.hint}</p>
@@ -109,15 +111,15 @@ async function DashboardContent({ sellerId }) {
         />
 
         {listings.length > 0 ? (
-          <ul className="mt-5 divide-y divide-[var(--color-border)] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+          <ul className="mt-5 divide-y divide-[var(--color-border)] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] shadow-[var(--shadow-card)]">
             {listings.slice(0, 5).map((listing) => (
               <li key={listing._id}>
                 <Link
                   href={listing.isActive ? `/product/${listing._id}` : `/edit-listing/${listing._id}`}
-                  className="flex items-center justify-between gap-4 px-4 py-3 transition-colors duration-150 hover:bg-[var(--color-bg-main)] sm:px-5"
+                  className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors duration-150 hover:bg-[var(--color-bg-main)]"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-[var(--color-text-primary)]">
+                    <p className="truncate text-sm font-semibold text-[var(--color-text-primary)]">
                       {listing.name}
                     </p>
                     <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">
@@ -132,8 +134,8 @@ async function DashboardContent({ sellerId }) {
             ))}
           </ul>
         ) : (
-          <div className="mt-5 rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] p-8 text-center">
-            <p className="text-sm font-medium text-[var(--color-text-primary)]">No listings yet</p>
+          <div className="mt-5 rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] p-8 text-center">
+            <p className="text-sm font-semibold text-[var(--color-text-primary)]">No listings yet</p>
             <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
               Post your first item and it will appear here.
             </p>
@@ -156,11 +158,11 @@ async function DashboardContent({ sellerId }) {
         />
 
         {enquiries.length > 0 ? (
-          <ul className="mt-5 divide-y divide-[var(--color-border)] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+          <ul className="mt-5 divide-y divide-[var(--color-border)] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] shadow-[var(--shadow-card)]">
             {enquiries.slice(0, 4).map((enquiry) => (
-              <li key={enquiry._id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+              <li key={enquiry._id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-[var(--color-text-primary)]">
+                  <p className="truncate text-sm font-semibold text-[var(--color-text-primary)]">
                     {enquiry.buyerName} · {enquiry.listing?.name ?? "Listing removed"}
                   </p>
                   <p className="mt-0.5 line-clamp-1 text-xs text-[var(--color-text-secondary)]">
@@ -190,8 +192,8 @@ async function DashboardContent({ sellerId }) {
             ))}
           </ul>
         ) : (
-          <div className="mt-5 rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] p-8 text-center">
-            <p className="text-sm font-medium text-[var(--color-text-primary)]">No enquiries yet</p>
+          <div className="mt-5 rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] p-8 text-center">
+            <p className="text-sm font-semibold text-[var(--color-text-primary)]">No enquiries yet</p>
             <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
               When a buyer messages one of your listings, it will show up here.
             </p>
@@ -208,11 +210,11 @@ function DashboardSkeleton() {
       <Skeleton className="h-4 w-64" />
       <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-28 rounded-xl" />
+          <Skeleton key={index} className="h-28 rounded-2xl" />
         ))}
       </div>
       <Skeleton className="mt-10 h-6 w-40" />
-      <Skeleton className="mt-4 h-64 rounded-xl" />
+      <Skeleton className="mt-4 h-64 rounded-2xl" />
     </div>
   );
 }

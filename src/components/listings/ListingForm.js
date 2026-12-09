@@ -27,11 +27,10 @@ import {
 import { cn } from "@/utils/cn";
 
 const SECTION_CLASS =
-  "space-y-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)] sm:p-6";
+  "space-y-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)] sm:p-6";
 
 /**
  * Shared create/edit listing form (FR-010..FR-024).
- * The seller is taken from the signed-in account on the server.
  */
 export function ListingForm({ mode = "create", listing = null, assistEnabled = false }) {
   const router = useRouter();
@@ -145,7 +144,7 @@ export function ListingForm({ mode = "create", listing = null, assistEnabled = f
       {formError && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg border border-[var(--color-error)]/20 bg-[var(--color-error-bg)] px-4 py-3 text-sm text-[var(--color-error)]"
+          className="flex items-start gap-2 rounded-xl border border-[var(--color-error)]/20 bg-[var(--color-error-bg)] px-4 py-3 text-sm text-[var(--color-error)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div>
@@ -164,7 +163,7 @@ export function ListingForm({ mode = "create", listing = null, assistEnabled = f
 
       <section className={SECTION_CLASS}>
         <div>
-          <h2 className="text-base font-semibold text-[var(--color-text-primary)]">
+          <h2 className="font-editorial text-lg font-semibold text-[var(--color-text-primary)]">
             What are you listing?
           </h2>
           <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
@@ -186,14 +185,14 @@ export function ListingForm({ mode = "create", listing = null, assistEnabled = f
               htmlFor="listing-description"
               className="block text-sm font-medium text-[var(--color-text-primary)]"
             >
-              Description <span className="text-[var(--color-error)] ml-0.5">*</span>
+              Description <span className="ml-0.5 text-[var(--color-error)]">*</span>
             </label>
             <button
               type="button"
               disabled={!assistEnabled || assistBusy !== ""}
               onClick={handleGenerateDescription}
               title={assistTitle}
-              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold text-[var(--color-primary)] transition-colors duration-150 hover:bg-[var(--color-primary-soft)] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-[var(--color-primary)] transition-colors duration-150 hover:bg-[var(--color-primary-soft)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               {assistBusy === "describe" ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -224,14 +223,14 @@ export function ListingForm({ mode = "create", listing = null, assistEnabled = f
                 htmlFor="listing-category"
                 className="block text-sm font-medium text-[var(--color-text-primary)]"
               >
-                Category <span className="text-[var(--color-error)] ml-0.5">*</span>
+                Category <span className="ml-0.5 text-[var(--color-error)]">*</span>
               </label>
               <button
                 type="button"
                 disabled={!assistEnabled || assistBusy !== ""}
                 onClick={handleSuggestCategory}
                 title={assistTitle}
-                className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold text-[var(--color-primary)] transition-colors duration-150 hover:bg-[var(--color-primary-soft)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-[var(--color-primary)] transition-colors duration-150 hover:bg-[var(--color-primary-soft)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
               >
                 {assistBusy === "classify" ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -266,14 +265,14 @@ export function ListingForm({ mode = "create", listing = null, assistEnabled = f
           <legend className="text-sm font-medium text-[var(--color-text-primary)]">
             Listing type <span className="text-[var(--color-error)]">*</span>
           </legend>
-          <div className="mt-2 grid gap-2 sm:grid-cols-3">
+          <div className="mt-2 grid gap-2.5 sm:grid-cols-3">
             {LISTING_TYPES.map((type) => (
               <label
                 key={type}
                 className={cn(
-                  "flex cursor-pointer items-center gap-2.5 rounded-lg border border-[var(--color-border)] px-3 py-2.5 text-sm text-[var(--color-text-primary)] transition-colors duration-150",
+                  "flex cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--color-border)] px-3.5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-colors duration-150",
                   "hover:border-[var(--color-border-hover)]",
-                  "has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-primary-soft)]"
+                  "has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-bg-warm-tint)]"
                 )}
               >
                 <input
@@ -305,7 +304,7 @@ export function ListingForm({ mode = "create", listing = null, assistEnabled = f
             error={errors.price?.message}
           />
         ) : (
-          <p className="rounded-lg bg-[var(--color-bg-secondary)] px-4 py-3 text-xs text-[var(--color-text-secondary)]">
+          <p className="rounded-xl bg-[var(--color-bg-secondary)] px-4 py-3 text-xs text-[var(--color-text-secondary)]">
             {listingType === "Free"
               ? "Free listings are published with a price of ₹0."
               : "Exchange listings have no price — describe the swap you have in mind below."}
@@ -325,7 +324,7 @@ export function ListingForm({ mode = "create", listing = null, assistEnabled = f
 
         <Input
           label="Pickup location (optional)"
-          placeholder="e.g. Girls Hostel, Library, Main Gate"
+          placeholder="e.g. Girls Hostel, Main Library, North Gate"
           helperText="Where buyers meet you for the handoff. Leave blank for campus-wide."
           maxLength={80}
           {...register("location")}
@@ -335,7 +334,9 @@ export function ListingForm({ mode = "create", listing = null, assistEnabled = f
 
       <section className={SECTION_CLASS}>
         <div>
-          <h2 className="text-base font-semibold text-[var(--color-text-primary)]">Photos</h2>
+          <h2 className="font-editorial text-lg font-semibold text-[var(--color-text-primary)]">
+            Photos
+          </h2>
           <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
             The first photo becomes the cover image on the marketplace.
           </p>
@@ -358,7 +359,7 @@ export function ListingForm({ mode = "create", listing = null, assistEnabled = f
       </section>
 
       {!isEdit && (
-        <p className="rounded-lg border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-3 text-xs text-[var(--color-text-secondary)]">
+        <p className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-3 text-xs text-[var(--color-text-secondary)]">
           Buyers will see the name, email, and phone number saved on your CampusCart account.
         </p>
       )}

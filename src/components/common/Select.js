@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
-import { cn } from "@/utils/cn";
 import { ChevronDown } from "lucide-react";
+import { cn } from "@/utils/cn";
 
 /**
  * Select dropdown component with label, helper text, and error state.
@@ -31,7 +31,7 @@ export const Select = forwardRef(function Select(
           className="block text-sm font-medium text-[var(--color-text-primary)]"
         >
           {label}
-          {required && <span className="text-[var(--color-error)] ml-0.5">*</span>}
+          {required && <span className="ml-0.5 text-[var(--color-error)]">*</span>}
         </label>
       )}
       <div className="relative">
@@ -41,13 +41,13 @@ export const Select = forwardRef(function Select(
           disabled={disabled}
           required={required}
           className={cn(
-            "block w-full appearance-none rounded-lg border bg-[var(--color-bg-card)] px-3.5 py-2.5 pr-10 text-sm text-[var(--color-text-primary)]",
-            "transition-colors duration-150",
-            "focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-navy)] focus:ring-offset-1 focus:border-[var(--color-border-focus)]",
+            "block w-full appearance-none rounded-xl border bg-[var(--color-bg-card)] px-3.5 py-2.5 pr-10 text-sm text-[var(--color-text-primary)]",
+            "transition-all duration-150 cursor-pointer",
+            "focus:outline-none focus:ring-3 focus:ring-[var(--color-primary)]/18 focus:border-[var(--color-border-focus)]",
             error
-              ? "border-[var(--color-error)] focus:ring-[var(--color-error)]"
+              ? "border-[var(--color-error)] focus:ring-[var(--color-error)]/18"
               : "border-[var(--color-border)] hover:border-[var(--color-border-hover)]",
-            disabled && "opacity-50 cursor-not-allowed bg-[var(--color-bg-main)]",
+            disabled && "opacity-50 cursor-not-allowed bg-[var(--color-bg-secondary)]",
             className
           )}
           {...props}
@@ -67,8 +67,8 @@ export const Select = forwardRef(function Select(
             )
           )}
         </select>
-        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-          <ChevronDown className="h-4 w-4 text-[var(--color-text-muted)]" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5">
+          <ChevronDown className="h-4 w-4 text-[var(--color-text-muted)]" aria-hidden="true" />
         </div>
       </div>
       {(error || helperText) && (

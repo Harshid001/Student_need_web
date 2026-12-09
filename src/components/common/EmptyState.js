@@ -1,9 +1,9 @@
-import { cn } from "@/utils/cn";
 import { PackageOpen } from "lucide-react";
+import { cn } from "@/utils/cn";
 import { Button } from "./Button";
 
 /**
- * Empty state component for when there's no data to display.
+ * Empty state component for when there is no data to display.
  */
 export function EmptyState({
   icon: Icon = PackageOpen,
@@ -16,18 +16,18 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center text-center py-16 px-4",
+        "flex flex-col items-center justify-center px-6 py-16 text-center",
         className
       )}
     >
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--color-bg-secondary)] mb-4">
-        <Icon className="h-8 w-8 text-[var(--color-text-muted)]" />
+      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-warm-tint)] text-[var(--color-primary)]">
+        <Icon className="h-7 w-7" aria-hidden="true" />
       </div>
-      <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">
+      <h3 className="font-editorial text-xl font-semibold text-[var(--color-text-primary)]">
         {title}
       </h3>
       {description && (
-        <p className="mt-1.5 text-sm text-[var(--color-text-secondary)] max-w-sm">
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--color-text-secondary)]">
           {description}
         </p>
       )}

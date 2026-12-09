@@ -44,17 +44,17 @@ export function EnquiryForm({ listingId, listingName }) {
       onSubmit={handleSubmit(onSubmit)}
       noValidate
       aria-labelledby="enquiry-heading"
-      className="space-y-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)]"
+      className="space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)] sm:p-6"
     >
       <div>
         <h2
           id="enquiry-heading"
-          className="flex items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)]"
+          className="flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--color-text-primary)]"
         >
-          <MessageSquare className="h-4 w-4" aria-hidden="true" />
+          <MessageSquare className="h-4.5 w-4.5 text-[var(--color-primary)]" aria-hidden="true" />
           Send an enquiry
         </h2>
-        <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
+        <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-secondary)]">
           Ask about {listingName} or offer a price. Your name and email are shared with the
           seller.
         </p>
@@ -103,7 +103,7 @@ export function EnquiryForm({ listingId, listingName }) {
       {formError && (
         <p
           role="alert"
-          className="rounded-lg border border-[var(--color-error)]/20 bg-[var(--color-error-bg)] px-3 py-2 text-xs text-[var(--color-error)]"
+          className="rounded-xl border border-[var(--color-error)]/20 bg-[var(--color-error-bg)] px-3.5 py-2.5 text-xs text-[var(--color-error)]"
         >
           {formError}
         </p>

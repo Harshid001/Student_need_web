@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect } from "react";
 import Link from "next/link";
@@ -16,7 +16,7 @@ export default function ErrorBoundary({ error, reset }) {
         <AlertTriangle className="h-8 w-8 text-[var(--color-error)]" aria-hidden="true" />
       </span>
 
-      <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
+      <h1 className="mt-6 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
         Something went wrong
       </h1>
       <p className="mt-3 max-w-md text-sm text-[var(--color-text-secondary)] sm:text-base">

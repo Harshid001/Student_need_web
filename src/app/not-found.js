@@ -1,18 +1,18 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowRight, Compass, Search } from "lucide-react";
 import { Button } from "@/components/common/Button";
 
 export default function NotFound() {
   return (
     <section className="mx-auto flex w-full max-w-2xl flex-col items-center px-4 py-20 text-center sm:px-6">
-      <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--color-bg-secondary)]">
-        <Compass className="h-8 w-8 text-[var(--color-text-muted)]" aria-hidden="true" />
+      <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--color-bg-warm-tint)] text-[var(--color-primary)]">
+        <Compass className="h-8 w-8" aria-hidden="true" />
       </span>
 
-      <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
         Error 404
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+      <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
         This page does not exist
       </h1>
       <p className="mt-3 max-w-md text-sm text-[var(--color-text-secondary)] sm:text-base">

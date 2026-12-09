@@ -16,12 +16,6 @@ import {
   setListingStatus,
 } from "@/lib/api";
 
-const STATUS_VARIANT = {
-  Available: "success",
-  Reserved: "warning",
-  Sold: "error",
-};
-
 /** Status, visibility, edit, and delete controls for one seller listing. */
 export function ListingActions({ listing }) {
   const router = useRouter();
@@ -94,7 +88,7 @@ export function ListingActions({ listing }) {
         value={status}
         disabled={busy !== "" || status === "Sold"}
         onChange={(event) => changeStatus(event.target.value)}
-        className="h-9 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] px-2.5 text-sm text-[var(--color-text-primary)] transition-colors duration-150 hover:border-[var(--color-border-hover)] focus:border-[var(--color-border-focus)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60"
+        className="h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] px-3 text-sm text-[var(--color-text-primary)] transition-colors duration-150 hover:border-[var(--color-border-hover)] focus:border-[var(--color-border-focus)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
       >
         {LISTING_STATUSES.map((option) => (
           <option key={option} value={option}>

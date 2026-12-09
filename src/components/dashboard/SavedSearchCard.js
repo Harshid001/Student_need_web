@@ -51,11 +51,11 @@ export function SavedSearchCard({ savedSearch }) {
   }
 
   return (
-    <li className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 shadow-[var(--shadow-card)] sm:p-5">
+    <li className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)]">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-base font-semibold tracking-tight text-[var(--color-text-primary)]">
+            <h2 className="font-editorial text-lg font-semibold tracking-tight text-[var(--color-text-primary)]">
               {savedSearch.name}
             </h2>
             {savedSearch.newCount > 0 && (

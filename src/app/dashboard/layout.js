@@ -12,13 +12,13 @@ export const metadata = {
 export default function DashboardLayout({ children }) {
   return (
     <PageContainer>
-      <header className="border-b border-[var(--color-border)] pb-6">
+      <header className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 shadow-[var(--shadow-card)] sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
               Seller workspace
             </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
               Your CampusCart dashboard
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-[var(--color-text-secondary)]">

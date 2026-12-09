@@ -21,7 +21,7 @@ function buildPageItems(page, totalPages) {
 }
 
 const baseItem =
-  "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-2 text-sm font-medium transition-colors duration-150";
+  "inline-flex h-10 min-w-10 items-center justify-center rounded-xl border px-2.5 text-sm font-medium transition-colors duration-150";
 
 /**
  * URL-driven pagination for the marketplace (works without client JS).
@@ -41,14 +41,14 @@ export function Pagination({ page = 1, totalPages = 1, searchParams = {}, classN
           rel="prev"
           className={cn(
             baseItem,
-            "border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+            "border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-primary)]"
           )}
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           <span className="sr-only">Previous page</span>
         </Link>
       ) : (
-        <span className={cn(baseItem, "border-[var(--color-border)] text-[var(--color-text-muted)] opacity-50")}>
+        <span className={cn(baseItem, "border-[var(--color-border)] text-[var(--color-text-muted)] opacity-45")}>
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           <span className="sr-only">Previous page</span>
         </span>
@@ -63,8 +63,8 @@ export function Pagination({ page = 1, totalPages = 1, searchParams = {}, classN
             className={cn(
               baseItem,
               item === page
-                ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-[var(--color-accent)]"
-                : "border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+                ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-white shadow-[var(--shadow-xs)]"
+                : "border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-primary)]"
             )}
           >
             {item}
@@ -73,7 +73,7 @@ export function Pagination({ page = 1, totalPages = 1, searchParams = {}, classN
           <span
             key={item}
             aria-hidden="true"
-            className="inline-flex h-9 min-w-9 items-center justify-center text-sm text-[var(--color-text-muted)]"
+            className="inline-flex h-10 min-w-10 items-center justify-center text-sm text-[var(--color-text-muted)]"
           >
             …
           </span>
@@ -86,14 +86,14 @@ export function Pagination({ page = 1, totalPages = 1, searchParams = {}, classN
           rel="next"
           className={cn(
             baseItem,
-            "border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+            "border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-primary)]"
           )}
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
           <span className="sr-only">Next page</span>
         </Link>
       ) : (
-        <span className={cn(baseItem, "border-[var(--color-border)] text-[var(--color-text-muted)] opacity-50")}>
+        <span className={cn(baseItem, "border-[var(--color-border)] text-[var(--color-text-muted)] opacity-45")}>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
           <span className="sr-only">Next page</span>
         </span>

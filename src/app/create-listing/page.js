@@ -1,4 +1,4 @@
-﻿import { redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ListingForm } from "@/components/listings/ListingForm";
@@ -22,12 +22,14 @@ export default async function CreateListingPage() {
       />
 
       <div className="mx-auto max-w-3xl">
-        <header className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+        <header className="mb-8 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
             Sell on CampusCart
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">List a product</h1>
-          <p className="mt-3 text-sm text-[var(--color-text-secondary)] sm:text-base">
+          <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
+            List an item for campus
+          </h1>
+          <p className="mt-2 text-sm text-[var(--color-text-secondary)] sm:text-base">
             Takes about two minutes. Your listing goes live immediately and buyers reach you
             directly — no listing fees.
           </p>

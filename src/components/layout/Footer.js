@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertCircle, Mail, ShoppingBag } from "lucide-react";
+import { AlertCircle, Mail, ShieldCheck, ShoppingBag } from "lucide-react";
 import { SITE } from "@/config/site";
 
 function GithubIcon(props) {
@@ -11,44 +11,46 @@ function GithubIcon(props) {
 }
 
 const MARKETPLACE_LINKS = [
-  { href: "/marketplace", label: "Browse products" },
-  { href: "/marketplace?category=Books", label: "Books" },
+  { href: "/marketplace", label: "All campus listings" },
+  { href: "/marketplace?category=Books", label: "Books & Notes" },
   { href: "/marketplace?category=Electronics", label: "Electronics" },
-  { href: "/marketplace?category=Furniture", label: "Furniture" },
+  { href: "/marketplace?category=Furniture", label: "Dorm & Furniture" },
   { href: "/marketplace?category=Stationery", label: "Stationery" },
 ];
 
 const ACCOUNT_LINKS = [
-  { href: "/create-listing", label: "Sell a product" },
+  { href: "/create-listing", label: "Sell an item" },
   { href: "/dashboard", label: "Seller dashboard" },
-  { href: "/favorites", label: "Saved listings" },
+  { href: "/favorites", label: "Saved shortlist" },
+  { href: "/enquiries", label: "My enquiries" },
   { href: "/privacy", label: "Privacy policy" },
-  { href: "/terms", label: "Terms and conditions" },
+  { href: "/terms", label: "Terms & conditions" },
 ];
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg-card)]">
-      <div className="mx-auto max-w-[var(--container-2xl)] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="group inline-flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--color-primary-navy)] transition-transform duration-200 group-hover:scale-105">
-                <ShoppingBag className="h-5 w-5 text-[var(--color-accent-lime)]" aria-hidden="true" />
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-ink)] text-[var(--color-text-inverse)]">
+      <div className="mx-auto max-w-[var(--container-2xl)] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.85fr_1.15fr]">
+          <div>
+            <Link href="/" className="group inline-flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white transition-transform duration-200 group-hover:scale-105">
+                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="text-xl font-bold tracking-tight text-[var(--color-primary-navy)]">
-                Campus<span className="text-[var(--color-text-secondary)]">Cart</span>
+              <span className="font-editorial text-2xl font-semibold tracking-tight text-white">
+                Campus<span className="text-[var(--color-accent)]">Cart</span>
               </span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[var(--color-text-secondary)]">
-              A marketplace for the things campus actually uses: textbooks, tech, furniture,
-              and hostel essentials, passed on instead of thrown out.
+
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#cfc6b9]">
+              A peer-to-peer student exchange for textbooks, laptops, dorm furniture, and everyday
+              campus gear — passed along directly without shipping or middlemen.
             </p>
 
-            <div className="mt-5 flex items-center gap-2">
+            <div className="mt-6 flex items-center gap-2.5">
               <a
                 href={SITE.repository}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-muted)] transition-colors duration-150 hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#cfc6b9] transition-colors duration-150 hover:border-white/30 hover:text-white"
                 aria-label="CampusCart on GitHub"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -57,7 +59,7 @@ export function Footer() {
               </a>
               <a
                 href={SITE.issues}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-muted)] transition-colors duration-150 hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#cfc6b9] transition-colors duration-150 hover:border-white/30 hover:text-white"
                 aria-label="Report a problem"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -68,15 +70,15 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-primary)]">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
               Marketplace
             </h2>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 space-y-2.5">
               {MARKETPLACE_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[var(--color-text-secondary)] transition-colors duration-150 hover:text-[var(--color-text-primary)]"
+                    className="text-sm text-[#d6cec2] transition-colors duration-150 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -86,15 +88,15 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-primary)]">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
               CampusCart
             </h2>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 space-y-2.5">
               {ACCOUNT_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[var(--color-text-secondary)] transition-colors duration-150 hover:text-[var(--color-text-primary)]"
+                    className="text-sm text-[#d6cec2] transition-colors duration-150 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -103,52 +105,50 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-primary)]">
-              Contact
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-              Problems with a listing, a bug, or a privacy request? Open an issue on the
-              project tracker and include the listing link where relevant.
+          <div className="rounded-2xl border border-white/12 bg-white/5 p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)]">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              Campus safety &amp; support
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#d6cec2]">
+              Always meet at public campus spots like the library or student center and inspect
+              items before paying. CampusCart charges zero commission.
             </p>
-            <a
-              href={SITE.issues}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-primary)] transition-colors duration-150 hover:text-[var(--color-primary-hover)]"
-            >
-              <AlertCircle className="h-4 w-4" aria-hidden="true" />
-              Open a support issue
-            </a>
-
-            {SITE.contactEmail && (
+            <div className="mt-4 flex flex-col gap-2">
               <a
-                href={`mailto:${SITE.contactEmail}`}
-                className="mt-3 flex items-center gap-2 text-sm text-[var(--color-text-secondary)] transition-colors duration-150 hover:text-[var(--color-primary)]"
+                href={SITE.issues}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors duration-150 hover:text-[var(--color-accent)]"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                {SITE.contactEmail}
+                <AlertCircle className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+                Open a support issue
               </a>
-            )}
 
-            <p className="mt-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
-              CampusCart does not process payments. Buyers and sellers arrange handover and
-              payment directly.
-            </p>
+              {SITE.contactEmail && (
+                <a
+                  href={`mailto:${SITE.contactEmail}`}
+                  className="inline-flex items-center gap-2 text-sm text-[#d6cec2] transition-colors duration-150 hover:text-white"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  {SITE.contactEmail}
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-[var(--color-border)]">
-        <div className="mx-auto flex max-w-[var(--container-2xl)] flex-col items-center justify-between gap-2 px-4 py-4 sm:flex-row sm:px-6 lg:px-8">
-          <p className="text-xs text-[var(--color-text-muted)]">
-            © {SITE.copyrightYear} {SITE.name}. All rights reserved.
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-[var(--container-2xl)] flex-col items-center justify-between gap-2 px-4 py-5 sm:flex-row sm:px-6 lg:px-8">
+          <p className="text-xs text-[#b5ab9e]">
+            © {SITE.copyrightYear} {SITE.name}. Built for peer-to-peer student reuse.
           </p>
-          <div className="flex items-center gap-4 text-xs text-[var(--color-text-muted)]">
-            <Link href="/privacy" className="transition-colors duration-150 hover:text-[var(--color-text-primary)]">
+          <div className="flex items-center gap-5 text-xs text-[#b5ab9e]">
+            <Link href="/privacy" className="transition-colors duration-150 hover:text-white">
               Privacy
             </Link>
-            <Link href="/terms" className="transition-colors duration-150 hover:text-[var(--color-text-primary)]">
+            <Link href="/terms" className="transition-colors duration-150 hover:text-white">
               Terms
             </Link>
           </div>

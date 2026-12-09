@@ -34,8 +34,6 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
   const [isPending, startTransition] = useTransition();
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  // The query string is the single source of truth. Uncontrolled inputs are
-  // re-keyed when it changes so the form always mirrors the active filters.
   const paramsKey = searchParams.toString();
   const searchValue = searchParams.get("search") ?? "";
   const sort = searchParams.get("sort") ?? "newest";
@@ -102,11 +100,11 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
   return (
     <div>
       {/* Search + sort toolbar */}
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <form onSubmit={handleSearch} role="search" className="w-full md:max-w-md">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-3 shadow-[var(--shadow-card)] md:flex-row md:items-center md:justify-between">
+        <form onSubmit={handleSearch} role="search" className="w-full md:max-w-lg">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]"
               aria-hidden="true"
             />
             <input
@@ -114,13 +112,13 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
               type="search"
               name="search"
               defaultValue={searchValue}
-              placeholder="Search textbooks, laptops, chairs…"
+              placeholder="Search textbooks, laptops, chairs, lamps…"
               aria-label="Search listings"
-              className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] py-2.5 pl-9 pr-24 text-sm text-[var(--color-text-primary)] transition-colors duration-150 placeholder:text-[var(--color-text-muted)] hover:border-[var(--color-border-hover)] focus:border-[var(--color-border-focus)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-1"
+              className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-main)] py-2.5 pl-10 pr-24 text-sm text-[var(--color-text-primary)] transition-colors duration-150 placeholder:text-[var(--color-text-muted)] hover:border-[var(--color-border-hover)] focus:border-[var(--color-border-focus)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/18"
             />
             <button
               type="submit"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md bg-[var(--color-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent)] transition-colors duration-150 hover:bg-[var(--color-primary-hover)]"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg bg-[var(--color-primary)] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-primary-hover)] cursor-pointer"
             >
               Search
             </button>
@@ -133,18 +131,18 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
             onClick={() => setFiltersOpen((open) => !open)}
             aria-expanded={filtersOpen}
             aria-controls="marketplace-filters"
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-150 hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)] lg:hidden"
+            className="inline-flex h-10.5 items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-main)] px-3.5 text-sm font-medium text-[var(--color-text-primary)] transition-colors duration-150 hover:border-[var(--color-border-hover)] lg:hidden cursor-pointer"
           >
-            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            <SlidersHorizontal className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
             Filters
             {activeFilterCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-primary)] px-1.5 text-[11px] font-semibold text-[var(--color-accent)]">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-primary)] px-1.5 text-[11px] font-semibold text-white">
                 {activeFilterCount}
               </span>
             )}
           </button>
 
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial">
             <label htmlFor="sort-listings" className="sr-only">
               Sort listings
             </label>
@@ -156,7 +154,7 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
               id="sort-listings"
               value={sort}
               onChange={handleSort}
-              className="appearance-none rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] py-2.5 pl-9 pr-9 text-sm font-medium text-[var(--color-text-primary)] transition-colors duration-150 hover:border-[var(--color-border-hover)] focus:border-[var(--color-border-focus)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-1"
+              className="h-10.5 w-full appearance-none rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-main)] pl-9 pr-9 text-sm font-medium text-[var(--color-text-primary)] transition-colors duration-150 hover:border-[var(--color-border-hover)] focus:border-[var(--color-border-focus)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/18 cursor-pointer"
             >
               {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -172,34 +170,36 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
         </div>
       </div>
 
-      <div className="mt-6 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-8">
+      <div className="mt-6 lg:grid lg:grid-cols-[272px_minmax(0,1fr)] lg:items-start lg:gap-8">
         {/* Filter sidebar / mobile drawer */}
         <aside
           id="marketplace-filters"
           className={cn(
-            "mb-6 lg:sticky lg:top-20 lg:mb-0 lg:block",
+            "mb-6 lg:sticky lg:top-24 lg:mb-0 lg:block",
             filtersOpen ? "block" : "hidden"
           )}
         >
           <form
             key={`filters-${paramsKey}`}
             onSubmit={handleApplyFilters}
-            className="space-y-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)]"
+            className="space-y-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)]"
           >
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Filters</h2>
+            <div className="flex items-center justify-between border-b border-[var(--color-border)]/70 pb-3">
+              <h2 className="font-editorial text-lg font-semibold text-[var(--color-text-primary)]">
+                Refine results
+              </h2>
               <button
                 type="button"
                 onClick={() => setFiltersOpen(false)}
                 aria-label="Close filters"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--color-text-muted)] transition-colors duration-150 hover:bg-[var(--color-bg-main)] hover:text-[var(--color-text-primary)] lg:hidden"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-text-muted)] transition-colors duration-150 hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)] lg:hidden cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             <fieldset>
-              <legend className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+              <legend className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
                 Category
               </legend>
               <div className="mt-3 space-y-2.5">
@@ -217,7 +217,7 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
                       label={option}
                       defaultChecked={selectedCategory === option}
                     />
-                    <span className="text-xs tabular-nums text-[var(--color-text-muted)]">
+                    <span className="rounded-full bg-[var(--color-bg-secondary)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--color-text-muted)]">
                       {categoryCounts[option] ?? 0}
                     </span>
                   </div>
@@ -226,7 +226,7 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
             </fieldset>
 
             <fieldset>
-              <legend className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+              <legend className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
                 Pickup location
               </legend>
               <div className="mt-3 space-y-2.5">
@@ -249,7 +249,7 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
                         label={location}
                         defaultChecked={selectedLocation === location}
                       />
-                      <span className="text-xs tabular-nums text-[var(--color-text-muted)]">
+                      <span className="rounded-full bg-[var(--color-bg-secondary)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--color-text-muted)]">
                         {count}
                       </span>
                     </div>
@@ -263,7 +263,7 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
             </fieldset>
 
             <fieldset>
-              <legend className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+              <legend className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
                 Condition
               </legend>
               <div className="mt-3 flex flex-col gap-2.5">
@@ -280,7 +280,7 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
             </fieldset>
 
             <fieldset>
-              <legend className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+              <legend className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
                 Price range
               </legend>
               <div className="mt-3 grid grid-cols-2 gap-2">
@@ -306,7 +306,7 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
                 />
               </div>
               <p className="mt-2 text-xs text-[var(--color-text-muted)]">
-                Tip: leave blank for any price. Free listings are ₹0.
+                Tip: leave blank for any price. Free items are ₹0.
               </p>
             </fieldset>
 
@@ -326,8 +326,8 @@ export function MarketplaceBrowser({ summary, categoryCounts = {}, locationCount
           aria-live="polite"
           className={cn("transition-opacity duration-200", isPending && "opacity-60")}
         >
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-[var(--color-text-secondary)]">{summary}</p>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm font-medium text-[var(--color-text-secondary)]">{summary}</p>
             <SaveSearchButton />
           </div>
           {children}

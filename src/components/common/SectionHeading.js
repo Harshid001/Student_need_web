@@ -1,9 +1,10 @@
 import { cn } from "@/utils/cn";
 
 /**
- * Section heading component for consistent page section titles.
+ * Section heading component for consistent editorial page section titles.
  */
 export function SectionHeading({
+  eyebrow,
   title,
   subtitle,
   action,
@@ -12,30 +13,35 @@ export function SectionHeading({
   size = "md",
 }) {
   const sizes = {
-    sm: "text-lg sm:text-xl",
-    md: "text-xl sm:text-2xl",
-    lg: "text-2xl sm:text-3xl",
-    xl: "text-3xl sm:text-4xl",
+    sm: "text-xl sm:text-2xl",
+    md: "text-2xl sm:text-3xl",
+    lg: "text-3xl sm:text-4xl",
+    xl: "text-4xl sm:text-5xl",
   };
 
   return (
     <div
       className={cn(
-        "flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 sm:gap-4",
+        "flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6",
         className
       )}
     >
       <div>
+        {eyebrow && (
+          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
+            {eyebrow}
+          </p>
+        )}
         <Tag
           className={cn(
-            "font-bold tracking-tight text-[var(--color-text-primary)]",
-            sizes[size]
+            "font-editorial font-semibold tracking-tight text-[var(--color-text-primary)]",
+            sizes[size] ?? sizes.md
           )}
         >
           {title}
         </Tag>
         {subtitle && (
-          <p className="mt-1 text-sm sm:text-base text-[var(--color-text-secondary)]">
+          <p className="mt-1.5 max-w-2xl text-sm text-[var(--color-text-secondary)] sm:text-base">
             {subtitle}
           </p>
         )}

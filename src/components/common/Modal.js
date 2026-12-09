@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useCallback, useRef } from "react";
-import { cn } from "@/utils/cn";
 import { X } from "lucide-react";
+import { cn } from "@/utils/cn";
 import { IconButton } from "./IconButton";
 
 /**
- * Modal/Dialog component with overlay, accessible keyboard support.
+ * Modal/Dialog component with overlay and accessible keyboard support.
  */
 export function Modal({
   open,
@@ -49,15 +49,13 @@ export function Modal({
 
   return (
     <div className="fixed inset-0 z-[var(--z-modal)]">
-      {/* Overlay */}
       <div
         ref={overlayRef}
-        className="fixed inset-0 bg-black/40 backdrop-blur-[2px] animate-fade-in"
+        className="fixed inset-0 bg-[#1e1b18]/50 backdrop-blur-[3px] animate-fade-in"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Content */}
       <div className="fixed inset-0 flex items-center justify-center p-4">
         <div
           role="dialog"
@@ -65,24 +63,22 @@ export function Modal({
           aria-label={title}
           className={cn(
             "relative w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] shadow-[var(--shadow-xl)]",
-            "animate-fade-in",
-            "max-h-[85vh] overflow-y-auto",
+            "animate-fade-in max-h-[85vh] overflow-y-auto",
             SIZES[size],
             className
           )}
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Header */}
           {(title || onClose) && (
-            <div className="flex items-start justify-between p-5 pb-0">
+            <div className="flex items-start justify-between border-b border-[var(--color-border)]/70 px-6 py-5">
               <div>
                 {title && (
-                  <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">
+                  <h2 className="font-editorial text-xl font-semibold text-[var(--color-text-primary)]">
                     {title}
                   </h2>
                 )}
                 {description && (
-                  <p className="text-sm text-[var(--color-text-secondary)] mt-1">
+                  <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
                     {description}
                   </p>
                 )}
@@ -94,14 +90,13 @@ export function Modal({
                   variant="ghost"
                   size="sm"
                   onClick={onClose}
-                  className="shrink-0 -mt-1 -mr-1"
+                  className="-mr-1.5 -mt-1 shrink-0"
                 />
               )}
             </div>
           )}
 
-          {/* Body */}
-          <div className="p-5">{children}</div>
+          <div className="p-6">{children}</div>
         </div>
       </div>
     </div>

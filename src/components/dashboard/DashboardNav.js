@@ -17,7 +17,10 @@ export function DashboardNav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Dashboard sections" className="flex flex-wrap gap-1.5">
+    <nav
+      aria-label="Dashboard sections"
+      className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-main)] p-1.5"
+    >
       {LINKS.map((link) => {
         const Icon = link.icon;
         const active = link.exact ? pathname === link.href : pathname.startsWith(link.href);
@@ -28,10 +31,10 @@ export function DashboardNav() {
             href={link.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150",
+              "inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-150 cursor-pointer",
               active
-                ? "bg-[var(--color-primary)] text-[var(--color-accent)]"
-                : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]"
+                ? "bg-[var(--color-primary)] text-white shadow-[var(--shadow-xs)]"
+                : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-card)] hover:text-[var(--color-text-primary)]"
             )}
           >
             <Icon className="h-4 w-4" aria-hidden="true" />

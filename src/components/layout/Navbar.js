@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -22,17 +23,19 @@ import {
   Pencil,
   Package,
   LogOut,
+  ArrowUpRight,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { PRODUCT_CATEGORIES } from "@/lib/constants";
+import { CATEGORY_COVER_IMAGES } from "@/lib/curated-photos";
 import { signOut } from "@/lib/api";
 
-const CATEGORY_ICONS = {
-  Books: BookOpen,
-  Electronics: Monitor,
-  Furniture: Armchair,
-  Stationery: Pencil,
-  Other: Package,
+const CATEGORY_META = {
+  Books: { icon: BookOpen, desc: "Textbooks, notes & novels" },
+  Electronics: { icon: Monitor, desc: "Laptops, audio & gear" },
+  Furniture: { icon: Armchair, desc: "Desks, chairs & lamps" },
+  Stationery: { icon: Pencil, desc: "Calculators & kits" },
+  Other: { icon: Package, desc: "Cycles, dorm & more" },
 };
 
 const NAV_LINKS = [
@@ -41,8 +44,8 @@ const NAV_LINKS = [
 ];
 
 const SECONDARY_LINKS = [
-  { href: "/favorites", label: "Favorites", icon: Heart },
-  { href: "/enquiries", label: "My enquiries", icon: Bell },
+  { href: "/favorites", label: "Saved", icon: Heart },
+  { href: "/enquiries", label: "Enquiries", icon: Bell },
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
 ];
 
@@ -51,7 +54,7 @@ function UnreadBadge({ count }) {
   const label = count > 99 ? "99+" : String(count);
   return (
     <span
-      className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center whitespace-nowrap rounded-full bg-[var(--color-accent-lime)] px-1 text-[10px] font-bold text-[var(--color-primary-navy)] ring-1 ring-[var(--color-bg-card)]"
+      className="ml-0.5 inline-flex h-4.5 min-w-4.5 items-center justify-center whitespace-nowrap rounded-full bg-[var(--color-primary)] px-1 text-[10px] font-bold text-white"
       aria-hidden="true"
     >
       {label}
@@ -91,14 +94,12 @@ export function Navbar({ user = null, unread = 0 }) {
       .map((part) => part[0]?.toUpperCase() ?? "")
       .join("") || "U";
 
-  // Track scroll for subtle shadow
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 2);
+    const onScroll = () => setScrolled(window.scrollY > 4);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close dropdown on outside click
   useEffect(() => {
     function handleClick(e) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
@@ -109,7 +110,6 @@ export function Navbar({ user = null, unread = 0 }) {
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
-  // Close mobile menu on Escape
   useEffect(() => {
     function handleKey(e) {
       if (e.key === "Escape") {
@@ -129,87 +129,130 @@ export function Navbar({ user = null, unread = 0 }) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-[var(--z-sticky)] w-full transition-shadow duration-200",
-        "bg-[var(--color-bg-card)] border-b border-[var(--color-border)]",
-        scrolled && "shadow-[var(--shadow-nav)]"
+        "sticky top-0 z-[var(--z-sticky)] w-full border-b transition-all duration-200",
+        "bg-[var(--color-bg-main)]/90 backdrop-blur-md border-[var(--color-border)]",
+        scrolled && "bg-[var(--color-bg-card)]/95 shadow-[var(--shadow-nav)]"
       )}
     >
-      <nav className="mx-auto flex max-w-[var(--container-2xl)] items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-        {/* Logo */}
+      <nav className="mx-auto flex h-[72px] max-w-[var(--container-2xl)] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        {/* Brand Emblem */}
         <Link
           href="/"
-          className="flex items-center gap-2 group"
+          className="group flex items-center gap-2.5 cursor-pointer"
           aria-label="CampusCart Home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--color-primary-navy)] transition-transform duration-200 group-hover:scale-105">
-            <ShoppingBag className="h-5 w-5 text-[var(--color-accent-lime)]" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-ink)] text-[var(--color-accent)] shadow-[var(--shadow-xs)] transition-transform duration-200 group-hover:scale-105">
+            <ShoppingBag className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="text-xl font-bold tracking-tight text-[var(--color-primary-navy)]">
-            Campus<span className="text-[var(--color-text-secondary)]">Cart</span>
-          </span>
+          <div className="flex flex-col">
+            <span className="font-editorial text-xl font-semibold tracking-tight text-[var(--color-text-primary)] leading-none">
+              Campus<span className="text-[var(--color-primary)]">Cart</span>
+            </span>
+            <span className="hidden text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)] sm:block mt-1">
+              Student Exchange
+            </span>
+          </div>
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden xl:flex items-center gap-1">
+        {/* Desktop Pill Cluster */}
+        <div className="hidden xl:flex items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)]/90 p-1 shadow-[var(--shadow-xs)]">
           {NAV_LINKS.map((link) => {
             const Icon = link.icon;
+            const active = isActive(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150",
-                  isActive(link.href)
-                    ? "bg-[var(--color-bg-secondary)] text-[var(--color-primary-navy)]"
-                    : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-main)]"
+                  "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 cursor-pointer",
+                  active
+                    ? "bg-[var(--color-ink)] text-[var(--color-text-inverse)]"
+                    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]"
                 )}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 {link.label}
               </Link>
             );
           })}
 
-          {/* Categories Dropdown */}
+          {/* Categories Mega Dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setCategoriesOpen(!categoriesOpen)}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150",
+                "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 cursor-pointer",
                 categoriesOpen
-                  ? "bg-[var(--color-bg-secondary)] text-[var(--color-primary-navy)]"
-                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-main)]"
+                  ? "bg-[var(--color-primary-soft)] text-[var(--color-primary-hover)]"
+                  : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]"
               )}
               aria-expanded={categoriesOpen}
               aria-haspopup="true"
             >
-              <Grid3X3 className="h-4 w-4" />
+              <Grid3X3 className="h-3.5 w-3.5" aria-hidden="true" />
               Categories
               <ChevronDown
                 className={cn(
                   "h-3.5 w-3.5 transition-transform duration-200",
                   categoriesOpen && "rotate-180"
                 )}
+                aria-hidden="true"
               />
             </button>
 
             {categoriesOpen && (
-              <div className="animate-slide-down absolute left-0 top-full mt-1 w-52 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-2 shadow-[var(--shadow-lg)] z-[var(--z-dropdown)]">
-                {PRODUCT_CATEGORIES.map((cat) => {
-                  const CatIcon = CATEGORY_ICONS[cat] || Package;
-                  return (
-                    <Link
-                      key={cat}
-                      href={`/marketplace?category=${encodeURIComponent(cat)}`}
-                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-main)] hover:text-[var(--color-text-primary)] transition-colors duration-150"
-                      onClick={() => setCategoriesOpen(false)}
-                    >
-                      <CatIcon className="h-4 w-4" />
-                      {cat}
-                    </Link>
-                  );
-                })}
+              <div className="animate-slide-down absolute left-1/2 top-full z-[var(--z-dropdown)] mt-3 w-[340px] -translate-x-1/2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-2.5 shadow-[var(--shadow-xl)]">
+                <div className="mb-1.5 flex items-center justify-between px-2.5 pt-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
+                    Browse categories
+                  </span>
+                  <Link
+                    href="/marketplace"
+                    onClick={() => setCategoriesOpen(false)}
+                    className="inline-flex items-center gap-0.5 text-xs font-semibold text-[var(--color-primary)] hover:underline"
+                  >
+                    All
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </Link>
+                </div>
+                <div className="space-y-1">
+                  {PRODUCT_CATEGORIES.map((cat) => {
+                    const meta = CATEGORY_META[cat] ?? CATEGORY_META.Other;
+                    const CatIcon = meta.icon;
+                    const thumb = CATEGORY_COVER_IMAGES[cat];
+                    return (
+                      <Link
+                        key={cat}
+                        href={`/marketplace?category=${encodeURIComponent(cat)}`}
+                        className="group flex items-center gap-3 rounded-xl p-2 transition-colors duration-150 hover:bg-[var(--color-bg-warm-tint)] cursor-pointer"
+                        onClick={() => setCategoriesOpen(false)}
+                      >
+                        <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
+                          {thumb ? (
+                            <Image src={thumb} alt="" fill sizes="40px" className="object-cover" />
+                          ) : (
+                            <span className="flex h-full w-full items-center justify-center">
+                              <CatIcon className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+                            </span>
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)]">
+                            {cat}
+                          </p>
+                          <p className="truncate text-xs text-[var(--color-text-muted)]">
+                            {meta.desc}
+                          </p>
+                        </div>
+                        <CatIcon
+                          className="h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-primary)]"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
@@ -218,19 +261,20 @@ export function Navbar({ user = null, unread = 0 }) {
             SECONDARY_LINKS.map((link) => {
               const Icon = link.icon;
               const showBadge = link.href === "/enquiries" ? unread : 0;
+              const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-label={showBadge ? `${link.label}, ${showBadge} new` : link.label}
                   className={cn(
-                    "relative flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150",
-                    isActive(link.href)
-                      ? "bg-[var(--color-bg-secondary)] text-[var(--color-primary-navy)]"
-                      : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-main)]"
+                    "relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 cursor-pointer",
+                    active
+                      ? "bg-[var(--color-ink)] text-[var(--color-text-inverse)]"
+                      : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]"
                   )}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   {link.label}
                   <UnreadBadge count={showBadge} />
                 </Link>
@@ -239,25 +283,25 @@ export function Navbar({ user = null, unread = 0 }) {
         </div>
 
         {/* Desktop CTA */}
-        <div className="hidden xl:flex items-center gap-3">
+        <div className="hidden xl:flex items-center gap-2.5">
           {user ? (
             <>
               <Link
                 href="/create-listing"
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary-navy)] px-4 py-2.5 text-sm font-semibold text-[var(--color-accent-lime)] shadow-sm hover:bg-[var(--color-secondary-navy)] active:scale-[0.98] transition-all duration-150"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-4.5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-sm)] transition-all duration-150 hover:bg-[var(--color-primary-hover)] active:scale-[0.98] cursor-pointer"
               >
-                <PlusCircle className="h-4 w-4" />
-                Sell Product
+                <PlusCircle className="h-4 w-4" aria-hidden="true" />
+                Sell an item
               </Link>
-              <div className="flex items-center gap-1 border-l border-[var(--color-border)] pl-3">
+              <div className="flex items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] p-1 pl-1.5 shadow-[var(--shadow-xs)]">
                 <Link
                   href="/dashboard"
-                  className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-150 hover:bg-[var(--color-bg-main)] hover:text-[var(--color-text-primary)]"
+                  className="flex items-center gap-2 rounded-full pr-2.5 text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-150 hover:text-[var(--color-text-primary)] cursor-pointer"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-bg-secondary)] text-xs font-semibold text-[var(--color-primary-navy)]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-xs font-bold text-[var(--color-primary-hover)]">
                     {initials}
                   </span>
-                  <span className="max-w-28 truncate">{firstName || "Account"}</span>
+                  <span className="max-w-24 truncate">{firstName || "Account"}</span>
                 </Link>
                 <button
                   type="button"
@@ -265,9 +309,9 @@ export function Navbar({ user = null, unread = 0 }) {
                   disabled={signingOut}
                   title="Sign out"
                   aria-label="Sign out"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--color-text-secondary)] transition-colors duration-150 hover:bg-[var(--color-bg-main)] hover:text-[var(--color-text-primary)] disabled:opacity-50"
+                  className="flex h-7.5 w-7.5 items-center justify-center rounded-full text-[var(--color-text-muted)] transition-colors duration-150 hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)] disabled:opacity-50 cursor-pointer"
                 >
-                  <LogOut className="h-4 w-4" />
+                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
             </>
@@ -275,15 +319,22 @@ export function Navbar({ user = null, unread = 0 }) {
             <>
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-150 hover:bg-[var(--color-bg-main)] hover:text-[var(--color-text-primary)]"
+                className="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-150 hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
               >
-                Log in
+                Sign in
+              </Link>
+              <Link
+                href="/create-listing"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-2 text-sm font-semibold text-[var(--color-text-primary)] transition-colors duration-150 hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-secondary)]/60 cursor-pointer"
+              >
+                <PlusCircle className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+                Sell
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary-navy)] px-4 py-2.5 text-sm font-semibold text-[var(--color-accent-lime)] shadow-sm hover:bg-[var(--color-secondary-navy)] active:scale-[0.98] transition-all duration-150"
+                className="inline-flex items-center rounded-full bg-[var(--color-primary)] px-4.5 py-2 text-sm font-semibold text-white shadow-[var(--shadow-sm)] transition-all duration-150 hover:bg-[var(--color-primary-hover)] active:scale-[0.98] cursor-pointer"
               >
-                Sign up
+                Join free
               </Link>
             </>
           )}
@@ -292,7 +343,7 @@ export function Navbar({ user = null, unread = 0 }) {
         {/* Mobile Menu Toggle */}
         <button
           type="button"
-          className="xl:hidden flex h-10 w-10 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-main)] transition-colors duration-150"
+          className="xl:hidden flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-primary)] transition-colors duration-150 hover:bg-[var(--color-bg-secondary)] cursor-pointer"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
@@ -301,10 +352,10 @@ export function Navbar({ user = null, unread = 0 }) {
         </button>
       </nav>
 
-      {/* Mobile Navigation */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="animate-slide-down xl:hidden border-t border-[var(--color-border)] bg-[var(--color-bg-card)]">
-          <div className="mx-auto max-w-[var(--container-2xl)] px-4 py-3 space-y-1">
+          <div className="mx-auto max-w-[var(--container-2xl)] space-y-2 px-4 py-4">
             {NAV_LINKS.map((link) => {
               const Icon = link.icon;
               return (
@@ -313,34 +364,34 @@ export function Navbar({ user = null, unread = 0 }) {
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150",
+                    "flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-150",
                     isActive(link.href)
-                      ? "bg-[var(--color-bg-secondary)] text-[var(--color-primary-navy)]"
-                      : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-main)] hover:text-[var(--color-text-primary)]"
+                      ? "bg-[var(--color-ink)] text-[var(--color-text-inverse)]"
+                      : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]"
                   )}
                 >
-                  <Icon className="h-4.5 w-4.5" />
+                  <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                   {link.label}
                 </Link>
               );
             })}
 
-            {/* Mobile Categories */}
-            <div className="px-3 py-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)] mb-2">
+            <div className="px-2 py-2">
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
                 Categories
               </p>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-2 gap-2">
                 {PRODUCT_CATEGORIES.map((cat) => {
-                  const CatIcon = CATEGORY_ICONS[cat] || Package;
+                  const meta = CATEGORY_META[cat] ?? CATEGORY_META.Other;
+                  const CatIcon = meta.icon;
                   return (
                     <Link
                       key={cat}
                       href={`/marketplace?category=${encodeURIComponent(cat)}`}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-main)] hover:text-[var(--color-text-primary)] transition-colors duration-150"
+                      className="flex min-h-11 items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-main)] px-3 py-2 text-sm font-medium text-[var(--color-text-primary)] transition-colors duration-150 hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-bg-warm-tint)]"
                     >
-                      <CatIcon className="h-4 w-4" />
+                      <CatIcon className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
                       {cat}
                     </Link>
                   );
@@ -348,74 +399,76 @@ export function Navbar({ user = null, unread = 0 }) {
               </div>
             </div>
 
-            {/* Divider */}
-            <div className="border-t border-[var(--color-border)] my-2" />
-
-            {user &&
-              SECONDARY_LINKS.map((link) => {
-                const Icon = link.icon;
-                const showBadge = link.href === "/enquiries" ? unread : 0;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      "relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150",
-                      isActive(link.href)
-                        ? "bg-[var(--color-bg-secondary)] text-[var(--color-primary-navy)]"
-                        : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-main)] hover:text-[var(--color-text-primary)]"
-                    )}
-                  >
-                    <Icon className="h-4.5 w-4.5" />
-                    {link.label}
-                    <UnreadBadge count={showBadge} />
-                  </Link>
-                );
-              })}
-
-            {/* Mobile CTA */}
-            {user ? (
-              <div className="mt-2 space-y-1.5">
-                <Link
-                  href="/create-listing"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-lg bg-[var(--color-primary-navy)] px-4 py-3 text-sm font-semibold text-[var(--color-accent-lime)] hover:bg-[var(--color-secondary-navy)] transition-colors duration-150"
-                >
-                  <PlusCircle className="h-4 w-4" />
-                  Sell Product
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    handleSignOut();
-                  }}
-                  disabled={signingOut}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-border)] px-4 py-3 text-sm font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-main)] transition-colors duration-150 disabled:opacity-50"
-                >
-                  <LogOut className="h-4 w-4" />
-                  Sign out ({user.name})
-                </button>
-              </div>
-            ) : (
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <Link
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center rounded-lg border border-[var(--color-border)] px-4 py-3 text-sm font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-main)] transition-colors duration-150"
-                >
-                  Log in
-                </Link>
-                <Link
-                  href="/signup"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center rounded-lg bg-[var(--color-primary-navy)] px-4 py-3 text-sm font-semibold text-[var(--color-accent-lime)] hover:bg-[var(--color-secondary-navy)] transition-colors duration-150"
-                >
-                  Sign up
-                </Link>
-              </div>
+            {user && (
+              <>
+                <div className="my-2 border-t border-[var(--color-border)]" />
+                {SECONDARY_LINKS.map((link) => {
+                  const Icon = link.icon;
+                  const showBadge = link.href === "/enquiries" ? unread : 0;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-150",
+                        isActive(link.href)
+                          ? "bg-[var(--color-ink)] text-[var(--color-text-inverse)]"
+                          : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]"
+                      )}
+                    >
+                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                      {link.label}
+                      <UnreadBadge count={showBadge} />
+                    </Link>
+                  );
+                })}
+              </>
             )}
+
+            <div className="pt-2">
+              {user ? (
+                <div className="space-y-2">
+                  <Link
+                    href="/create-listing"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-primary-hover)]"
+                  >
+                    <PlusCircle className="h-4 w-4" aria-hidden="true" />
+                    Sell an item
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      handleSignOut();
+                    }}
+                    disabled={signingOut}
+                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] px-4 py-3 text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-150 hover:bg-[var(--color-bg-secondary)] disabled:opacity-50"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    Sign out ({user.name})
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    href="/login"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-11 items-center justify-center rounded-xl border border-[var(--color-border)] px-4 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-colors duration-150 hover:bg-[var(--color-bg-secondary)]"
+                  >
+                    Sign in
+                  </Link>
+                  <Link
+                    href="/signup"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-11 items-center justify-center rounded-xl bg-[var(--color-primary)] px-4 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-primary-hover)]"
+                  >
+                    Join free
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

@@ -9,9 +9,9 @@ const SIZES = {
 
 const VARIANTS = {
   ghost:
-    "bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-main)] hover:text-[var(--color-text-primary)]",
+    "bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]",
   outline:
-    "border border-[var(--color-border)] bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-main)] hover:border-[var(--color-border-hover)]",
+    "border border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)]/60 hover:border-[var(--color-border-hover)]",
   filled:
     "bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] hover:bg-[var(--color-border)]",
 };
@@ -36,7 +36,7 @@ export const IconButton = forwardRef(function IconButton(
       ref={ref}
       type="button"
       className={cn(
-        "inline-flex items-center justify-center rounded-lg transition-all duration-150 cursor-pointer",
+        "inline-flex items-center justify-center rounded-xl transition-all duration-150 cursor-pointer",
         "active:scale-[0.95]",
         SIZES[size],
         VARIANTS[variant],

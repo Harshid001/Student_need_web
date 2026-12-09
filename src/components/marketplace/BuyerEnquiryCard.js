@@ -27,12 +27,12 @@ export function BuyerEnquiryCard({ enquiry }) {
   const hasResponse = Boolean(enquiry.sellerResponse?.trim());
 
   return (
-    <li className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 shadow-[var(--shadow-card)] sm:p-5">
+    <li className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 shadow-[var(--shadow-card)] sm:p-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         {cover ? (
           <Link
             href={listing ? `/product/${listing._id}` : "#"}
-            className="relative block h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)]"
+            className="relative block h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)]"
           >
             <Image
               src={cover}
@@ -43,7 +43,7 @@ export function BuyerEnquiryCard({ enquiry }) {
             />
           </Link>
         ) : (
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border border-dashed border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[10px] text-[var(--color-text-muted)]">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[10px] text-[var(--color-text-muted)]">
             No photo
           </div>
         )}
@@ -52,7 +52,7 @@ export function BuyerEnquiryCard({ enquiry }) {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={listing ? `/product/${listing._id}` : "#"}
-              className="line-clamp-1 text-sm font-semibold text-[var(--color-text-primary)] transition-colors duration-150 hover:text-[var(--color-primary)]"
+              className="line-clamp-1 text-base font-semibold text-[var(--color-text-primary)] transition-colors duration-150 hover:text-[var(--color-primary)]"
             >
               {listing?.name ?? "Listing removed"}
             </Link>
@@ -73,9 +73,9 @@ export function BuyerEnquiryCard({ enquiry }) {
           </p>
 
           {hasResponse ? (
-            <div className="mt-3 rounded-lg border border-[var(--color-primary)]/25 bg-[var(--color-bg-lime)] px-3 py-2.5">
+            <div className="mt-3 rounded-xl border border-[var(--color-primary)]/20 bg-[var(--color-bg-warm-tint)] px-3.5 py-2.5">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-primary)]">
-                Seller’s response
+                Seller&apos;s response
               </p>
               <p className="mt-1 whitespace-pre-line text-sm text-[var(--color-text-primary)]">
                 {enquiry.sellerResponse}

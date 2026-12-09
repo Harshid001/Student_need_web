@@ -7,7 +7,7 @@ import { AlertTriangle, RotateCcw } from "lucide-react";
  * Last-resort boundary shown when the root layout itself fails, so it must
  * render its own <html> and <body> and cannot use shared UI components.
  */
-export default function GlobalError({ error, reset }) {
+export default function GlobalError({ error: _error, reset }) {
   return (
     <html lang="en">
       <body
@@ -17,10 +17,10 @@ export default function GlobalError({ error, reset }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#f7f6f0",
-          color: "#252923",
+          background: "#fbf8f3",
+          color: "#1e1b18",
           fontFamily:
-            'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+            '"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
           padding: "24px",
         }}
       >
@@ -33,16 +33,16 @@ export default function GlobalError({ error, reset }) {
               width: 64,
               height: 64,
               borderRadius: 16,
-              background: "#fbeeee",
+              background: "#fceaea",
             }}
           >
-            <AlertTriangle size={32} color="#d95757" aria-hidden="true" />
+            <AlertTriangle size={32} color="#be3535" aria-hidden="true" />
           </div>
 
           <h1 style={{ marginTop: 24, fontSize: 28, letterSpacing: "-0.02em" }}>
             CampusCart could not start
           </h1>
-          <p style={{ marginTop: 12, color: "#777d75", lineHeight: 1.6 }}>
+          <p style={{ marginTop: 12, color: "#5c544d", lineHeight: 1.6 }}>
             A critical error stopped the app from loading. Reload the page. If it
             continues, report it through the project issue tracker.
           </p>
@@ -64,10 +64,10 @@ export default function GlobalError({ error, reset }) {
                 alignItems: "center",
                 gap: 8,
                 border: 0,
-                borderRadius: 8,
+                borderRadius: 12,
                 padding: "11px 18px",
-                background: "#173d32",
-                color: "#d9f36a",
+                background: "#b84a2e",
+                color: "#ffffff",
                 fontSize: 14,
                 fontWeight: 600,
                 cursor: "pointer",
@@ -81,10 +81,10 @@ export default function GlobalError({ error, reset }) {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                borderRadius: 8,
+                borderRadius: 12,
                 padding: "10px 18px",
-                border: "1px solid #e8e9e2",
-                color: "#252923",
+                border: "1px solid #e5ddd0",
+                color: "#1e1b18",
                 fontSize: 14,
                 fontWeight: 600,
                 textDecoration: "none",

@@ -5,30 +5,34 @@ import { PageContainer } from "@/components/layout/PageContainer";
 
 export function CtaBanner() {
   return (
-    <section className="pb-16 pt-4">
-      <PageContainer>
-        <div className="relative overflow-hidden rounded-[var(--radius-3xl)] bg-[var(--color-primary)] px-6 py-12 sm:px-10 sm:py-16">
+    <section className="py-14 sm:py-20">
+      <PageContainer className="py-0">
+        <div className="relative overflow-hidden rounded-3xl bg-[var(--color-ink)] px-6 py-12 shadow-[var(--shadow-xl)] sm:px-12 sm:py-16">
           <div
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--color-accent)] opacity-10 blur-2xl"
+            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[var(--color-primary)] opacity-25 blur-3xl"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-white opacity-5 blur-3xl"
+            className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-[var(--color-accent)] opacity-15 blur-3xl"
             aria-hidden="true"
           />
 
-          <div className="relative max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
-              Sell in two minutes
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Got stuff collecting dust? Turn it into someone&apos;s next semester.
-            </h2>
-            <p className="mt-4 text-sm text-white/75 sm:text-base">
-              List it for free. No listing fees, no commission — just students helping students.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button as={Link} href="/create-listing" variant="accent" size="lg" icon={PlusCircle}>
+          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
+                Sell in two minutes
+              </p>
+              <h2 className="mt-3 font-editorial text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                Dorm shelf full? Turn last semester&apos;s gear into cash or a quick swap.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#d6cec2] sm:text-base">
+                Post with studio photos or snap from your phone. Zero listing fees, zero commission —
+                just fellow students passing things on.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Button as={Link} href="/create-listing" variant="primary" size="lg" icon={PlusCircle}>
                 Post a listing
               </Button>
               <Button
@@ -37,9 +41,9 @@ export function CtaBanner() {
                 variant="outline"
                 size="lg"
                 iconRight={ArrowRight}
-                className="border-white/25 text-white hover:border-white/40 hover:bg-white/10 hover:text-white"
+                className="border-white/25 bg-white/5 text-white hover:border-white/45 hover:bg-white/12 hover:text-white"
               >
-                Browse the marketplace
+                Browse catalogue
               </Button>
             </div>
           </div>

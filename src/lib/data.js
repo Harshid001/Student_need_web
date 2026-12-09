@@ -18,12 +18,21 @@ import { getUnreadNotificationCount } from "@/services/notification.service";
 import { listSavedSearches } from "@/services/saved-search.service";
 import Listing from "@/models/listing";
 import {
+  getDemoHomeData,
+  getDemoListingDetail,
+  getDemoMarketplaceData,
+  getDemoSellerProfile,
+  getDemoSitemapListings,
+} from "@/lib/sample-catalog";
+import {
   serializeEnquiry,
   serializeFavorite,
   serializeListing,
   serializeSavedSearch,
   serializeSeller,
 } from "@/lib/serializers";
+
+const hasDatabase = Boolean(process.env.MONGODB_URI?.trim());
 
 function isMissing(error) {
   return (
@@ -65,6 +74,10 @@ export async function getMarketplaceData(filters = {}) {
   cacheLife("minutes");
   cacheTag(LISTINGS_TAG);
 
+  if (!hasDatabase) {
+    return getDemoMarketplaceData(filters);
+  }
+
   const [result, counts, locations] = await Promise.all([
     getListings({
       search: filters.search,
@@ -94,6 +107,10 @@ export async function getHomeData(featuredLimit = 8) {
   "use cache";
   cacheLife("minutes");
   cacheTag(LISTINGS_TAG);
+
+  if (!hasDatabase) {
+    return getDemoHomeData(featuredLimit);
+  }
 
   await connectToDatabase();
 
@@ -145,6 +162,10 @@ export async function getListingDetail(id) {
   cacheLife("minutes");
   cacheTag(LISTINGS_TAG);
 
+  if (!hasDatabase) {
+    return getDemoListingDetail(id);
+  }
+
   try {
     const listing = await getListingByIdService(id);
     if (!listing.isActive) return null;
@@ -166,6 +187,10 @@ export async function getSellerProfile(id) {
   "use cache";
   cacheLife("minutes");
   cacheTag(SELLERS_TAG, LISTINGS_TAG);
+
+  if (!hasDatabase) {
+    return getDemoSellerProfile(id);
+  }
 
   try {
     const [seller, listings] = await Promise.all([
@@ -265,6 +290,10 @@ export async function getSitemapListings() {
   "use cache";
   cacheLife("hours");
   cacheTag(LISTINGS_TAG);
+
+  if (!hasDatabase) {
+    return getDemoSitemapListings();
+  }
 
   await connectToDatabase();
   const items = await Listing.find({ isActive: true, status: { $ne: "Sold" } })

@@ -1,4 +1,4 @@
-import { Inter } from "next/font/google";
+import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Suspense } from "react";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -6,8 +6,20 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Footer } from "@/components/layout/Footer";
 import { SITE } from "@/config/site";
 
-const inter = Inter({
-  variable: "--font-inter",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
   display: "swap",
 });
@@ -75,15 +87,23 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#173d32",
+  themeColor: "#b84a2e",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} h-full`}>
-      <body className="min-h-dvh flex flex-col">
-        <Suspense fallback={<div className="h-16 border-b border-[var(--color-border)] bg-[var(--color-bg-card)]" />}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${jakarta.variable} ${fraunces.variable} ${jetbrains.variable} h-full`}
+    >
+      <body className="min-h-dvh flex flex-col bg-[var(--color-bg-main)] text-[var(--color-text-primary)]">
+        <Suspense
+          fallback={
+            <div className="h-20 border-b border-[var(--color-border)] bg-[var(--color-bg-main)]/90" />
+          }
+        >
           <SiteHeader />
         </Suspense>
         <main className="flex-1">{children}</main>

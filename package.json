@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "node scripts/seed-products.mjs",
+    "refresh-photos": "node scripts/seed-products.mjs --refresh-photos"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.2",

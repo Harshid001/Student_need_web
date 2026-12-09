@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowRight, MessageSquare } from "lucide-react";
@@ -29,7 +29,7 @@ async function EnquiriesContent({ sellerId }) {
 
   if (enquiries.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <EmptyState
           icon={MessageSquare}
           title="No enquiries yet"
@@ -46,7 +46,7 @@ async function EnquiriesContent({ sellerId }) {
 
   return (
     <div>
-      <p className="text-sm text-[var(--color-text-secondary)]">
+      <p className="text-sm font-medium text-[var(--color-text-secondary)]">
         {metrics.totalEnquiries} total · {metrics.pendingEnquiries} pending
       </p>
       <div className="mt-4">
@@ -62,7 +62,7 @@ function EnquiriesSkeleton() {
       <Skeleton className="h-5 w-48" />
       <div className="mt-4 space-y-4">
         {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-56 rounded-xl" />
+          <Skeleton key={index} className="h-56 rounded-2xl" />
         ))}
       </div>
     </div>

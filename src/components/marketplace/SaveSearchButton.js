@@ -25,8 +25,6 @@ export function SaveSearchButton() {
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
 
-  // The marketplace keeps filters in the URL, so the query string is the
-  // single source of truth for what is about to be saved.
   const values = savedSearchFromParams({
     search: searchParams.get("search"),
     category: searchParams.get("category"),
@@ -96,11 +94,11 @@ export function SaveSearchButton() {
         <form
           id="save-search-panel"
           onSubmit={handleSubmit}
-          className="absolute right-0 z-20 mt-2 w-72 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 text-left shadow-[var(--shadow-card-hover)]"
+          className="absolute right-0 z-20 mt-2 w-72 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 text-left shadow-[var(--shadow-lg)]"
         >
           <label
             htmlFor="saved-search-name"
-            className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]"
+            className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]"
           >
             Name this search
           </label>

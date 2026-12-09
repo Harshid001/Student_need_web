@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowRight, Gavel } from "lucide-react";
@@ -30,7 +30,7 @@ async function OffersContent({ sellerId }) {
 
   if (offers.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <EmptyState
           icon={Gavel}
           title="No price offers yet"
@@ -47,7 +47,7 @@ async function OffersContent({ sellerId }) {
 
   return (
     <div>
-      <p className="text-sm text-[var(--color-text-secondary)]">
+      <p className="text-sm font-medium text-[var(--color-text-secondary)]">
         {metrics.pendingOffers} pending · {metrics.acceptedOffers} accepted ·{" "}
         {metrics.rejectedOffers} rejected
       </p>
@@ -64,7 +64,7 @@ function OffersSkeleton() {
       <Skeleton className="h-5 w-64" />
       <div className="mt-4 space-y-4">
         {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-56 rounded-xl" />
+          <Skeleton key={index} className="h-56 rounded-2xl" />
         ))}
       </div>
     </div>

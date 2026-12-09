@@ -76,12 +76,12 @@ export function AuthForm({ mode = "login", next }) {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 shadow-[var(--shadow-card)] sm:p-8"
+      className="space-y-5 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 shadow-[var(--shadow-md)] sm:p-8"
     >
       {formError && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg border border-[var(--color-error)]/20 bg-[var(--color-error-bg)] px-4 py-3 text-sm text-[var(--color-error)]"
+          className="flex items-start gap-2 rounded-xl border border-[var(--color-error)]/20 bg-[var(--color-error-bg)] px-4 py-3 text-sm text-[var(--color-error)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div>
@@ -168,7 +168,7 @@ export function AuthForm({ mode = "login", next }) {
         />
       )}
 
-      <Button type="submit" fullWidth loading={isSubmitting}>
+      <Button type="submit" fullWidth loading={isSubmitting} size="lg">
         {isSignup ? "Create account" : "Sign in"}
       </Button>
 

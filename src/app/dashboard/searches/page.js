@@ -31,7 +31,7 @@ async function SearchesContent({ sellerId }) {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <EmptyState
           icon={Bookmark}
           title="No saved searches yet"
@@ -51,7 +51,7 @@ async function SearchesContent({ sellerId }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[var(--color-text-secondary)]">
+        <p className="text-sm font-medium text-[var(--color-text-secondary)]">
           {items.length} saved {items.length === 1 ? "search" : "searches"}
           {totalNew > 0
             ? ` · ${totalNew} new ${totalNew === 1 ? "match" : "matches"}`
@@ -75,7 +75,7 @@ function SearchesSkeleton() {
       <Skeleton className="h-5 w-64" />
       <div className="mt-4 space-y-3">
         {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-28 rounded-xl" />
+          <Skeleton key={index} className="h-28 rounded-2xl" />
         ))}
       </div>
     </div>

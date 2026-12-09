@@ -29,10 +29,10 @@ export function EnquiryList({ enquiries }) {
         return (
           <li
             key={enquiry._id}
-            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)]"
+            className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 shadow-[var(--shadow-card)]"
           >
             <div className="flex gap-4">
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
                 {cover ? (
                   <Image
                     src={cover}
@@ -101,7 +101,7 @@ export function EnquiryList({ enquiries }) {
                 </p>
 
                 {enquiry.offerPrice !== null && (
-                  <p className="mt-2 inline-flex items-center rounded-md bg-[var(--color-bg-lime)] px-2 py-1 text-xs font-semibold text-[var(--color-primary)]">
+                  <p className="mt-2 inline-flex items-center rounded-lg bg-[var(--color-bg-warm-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--color-primary-hover)]">
                     Offer: {priceFormatter.format(enquiry.offerPrice)}
                     {listing?.price ? (
                       <span className="ml-1 font-normal text-[var(--color-text-secondary)]">
@@ -112,7 +112,7 @@ export function EnquiryList({ enquiries }) {
                 )}
 
                 {enquiry.sellerResponse && enquiry.status !== "Pending" && (
-                  <p className="mt-3 rounded-lg bg-[var(--color-bg-main)] px-3 py-2 text-xs text-[var(--color-text-secondary)]">
+                  <p className="mt-3 rounded-xl bg-[var(--color-bg-main)] px-3.5 py-2.5 text-xs text-[var(--color-text-secondary)]">
                     <span className="font-semibold text-[var(--color-text-primary)]">Your note:</span>{" "}
                     {enquiry.sellerResponse}
                   </p>

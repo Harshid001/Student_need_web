@@ -28,7 +28,7 @@ export function PriceDisplay({
     return (
       <span
         className={cn(
-          "font-bold text-[var(--color-success)]",
+          "font-bold tracking-tight text-[var(--color-success)]",
           sizes[size],
           className
         )}
@@ -44,14 +44,14 @@ export function PriceDisplay({
     <span className={cn("inline-flex items-baseline gap-2", className)}>
       <span
         className={cn(
-          "font-bold text-[var(--color-text-primary)]",
+          "font-bold tracking-tight tabular-nums text-[var(--color-text-primary)]",
           sizes[size]
         )}
       >
         {formatted}
       </span>
       {originalPrice && originalPrice > price && (
-        <span className="text-sm text-[var(--color-text-muted)] line-through">
+        <span className="text-sm tabular-nums text-[var(--color-text-muted)] line-through">
           {new Intl.NumberFormat("en-IN", FORMAT_OPTIONS).format(originalPrice)}
         </span>
       )}

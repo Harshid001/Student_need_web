@@ -19,10 +19,12 @@ export default async function SignupPage({ searchParams }) {
     <PageContainer>
       <div className="mx-auto max-w-md py-8 sm:py-14">
         <header className="mb-7 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
             Join CampusCart
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Create an account</h1>
+          <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
+            Create an account
+          </h1>
           <p className="mt-3 text-sm text-[var(--color-text-secondary)]">
             Free to join. List your items, save favourites, and talk to buyers directly.
           </p>

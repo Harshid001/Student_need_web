@@ -37,7 +37,7 @@ export function FavoriteCard({ favorite }) {
         onClick={handleRemove}
         disabled={removing}
         aria-label={`Remove ${favorite.listing.name} from favourites`}
-        className="absolute right-3 top-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] shadow-[var(--shadow-sm)] transition-colors duration-150 hover:border-[var(--color-error)] hover:text-[var(--color-error)] disabled:cursor-not-allowed disabled:opacity-50"
+        className="absolute right-3 top-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/95 text-[var(--color-text-secondary)] shadow-[var(--shadow-sm)] backdrop-blur-sm transition-colors duration-150 hover:border-[var(--color-error)] hover:text-[var(--color-error)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
       >
         <X className="h-4 w-4" aria-hidden="true" />
       </button>
