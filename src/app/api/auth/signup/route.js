@@ -22,5 +22,5 @@ export const POST = withApi(async (request) => {
   const seller = await registerSeller(parsed.data);
   await startSellerSession(seller._id);
 
-  return created(serializeSeller(seller), "Welcome to CampusCart");
+  return created(serializeSeller(seller), "Welcome to UniMart");
 });

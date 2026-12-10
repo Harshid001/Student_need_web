@@ -6,7 +6,7 @@ import { DashboardNav } from "@/components/dashboard/DashboardNav";
 
 export const metadata = {
   title: "Seller dashboard",
-  description: "Manage your CampusCart listings, enquiries, and offers.",
+  description: "Manage your UniMart listings, enquiries, and offers.",
 };
 
 export default function DashboardLayout({ children }) {
@@ -19,11 +19,11 @@ export default function DashboardLayout({ children }) {
               Seller workspace
             </p>
             <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
-              Your CampusCart dashboard
+              Your UniMart dashboard
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-[var(--color-text-secondary)]">
               Manage availability, answer enquiries, and keep track of offers from your
-              CampusCart account.
+              UniMart account.
             </p>
           </div>
           <Button as={Link} href="/create-listing" icon={PlusCircle} className="shrink-0">

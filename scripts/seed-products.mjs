@@ -40,17 +40,17 @@ const refreshOnly = args.has("--refresh-photos");
 const resetSeeded = args.has("--reset");
 
 const MONGODB_URI = process.env.MONGODB_URI?.trim();
-const MONGODB_DB = process.env.MONGODB_DB?.trim() || "campus_cart";
+const MONGODB_DB = process.env.MONGODB_DB?.trim() || "uni_mart";
 
 if (!MONGODB_URI) {
   console.error(
-    "[CampusCart seed] Missing MONGODB_URI. Add it to .env.local or pass it in the environment."
+    "[UniMart seed] Missing MONGODB_URI. Add it to .env.local or pass it in the environment."
   );
   process.exit(1);
 }
 
 async function seedCatalog() {
-  const passwordHash = await hashPassword("CampusCart@2026");
+  const passwordHash = await hashPassword("UniMart@2026");
 
   for (const seller of DEMO_SELLERS) {
     await Seller.updateOne(
@@ -116,7 +116,7 @@ async function seedCatalog() {
   }
 
   console.log(
-    `[CampusCart seed] Demo sellers ready (${DEMO_SELLERS.length}). Listings created: ${created}, updated: ${updated}.`
+    `[UniMart seed] Demo sellers ready (${DEMO_SELLERS.length}). Listings created: ${created}, updated: ${updated}.`
   );
 }
 
@@ -138,7 +138,7 @@ async function refreshAllListingPhotos() {
   }
 
   console.log(
-    `[CampusCart refresh-photos] Checked ${listings.length} listings; updated photos on ${updated} listing(s).`
+    `[UniMart refresh-photos] Checked ${listings.length} listings; updated photos on ${updated} listing(s).`
   );
 }
 
@@ -163,6 +163,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error("[CampusCart seed] Failed:", error);
+  console.error("[UniMart seed] Failed:", error);
   process.exit(1);
 });

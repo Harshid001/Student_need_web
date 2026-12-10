@@ -37,7 +37,7 @@ export async function getSessionSeller() {
 export async function requireSellerSession() {
   const sellerId = await getSellerSession();
   if (!sellerId) {
-    throw new ServiceError("Sign in to your CampusCart account to continue", {
+    throw new ServiceError("Sign in to your UniMart account to continue", {
       statusCode: 401,
       code: "UNAUTHENTICATED",
     });

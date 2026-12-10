@@ -52,7 +52,7 @@ export function apiError(error) {
     );
   }
 
-  console.error("[CampusCart API]", error);
+  console.error("[UniMart API]", error);
   return Response.json(
     {
       success: false,

@@ -52,7 +52,7 @@ export function AuthForm({ mode = "login", next }) {
       if (isSignup) {
         const { confirmPassword, ...payload } = values;
         await signUp(payload);
-        toast.success("Account created — welcome to CampusCart");
+        toast.success("Account created — welcome to UniMart");
       } else {
         await signIn(values);
         toast.success("Signed in");
@@ -173,7 +173,7 @@ export function AuthForm({ mode = "login", next }) {
       </Button>
 
       <p className="text-center text-sm text-[var(--color-text-secondary)]">
-        {isSignup ? "Already have an account?" : "New to CampusCart?"}{" "}
+        {isSignup ? "Already have an account?" : "New to UniMart?"}{" "}
         <Link
           href={switchHref}
           className="font-semibold text-[var(--color-primary)] hover:underline"

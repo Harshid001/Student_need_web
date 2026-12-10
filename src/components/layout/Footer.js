@@ -38,7 +38,7 @@ export function Footer() {
                 <ShoppingBag className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="font-editorial text-2xl font-semibold tracking-tight text-white">
-                Campus<span className="text-[var(--color-accent)]">Cart</span>
+                Uni<span className="text-[var(--color-accent)]">Mart</span>
               </span>
             </Link>
 
@@ -51,7 +51,7 @@ export function Footer() {
               <a
                 href={SITE.repository}
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#cfc6b9] transition-colors duration-150 hover:border-white/30 hover:text-white"
-                aria-label="CampusCart on GitHub"
+                aria-label="UniMart on GitHub"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -89,7 +89,7 @@ export function Footer() {
 
           <div>
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
-              CampusCart
+              UniMart
             </h2>
             <ul className="mt-4 space-y-2.5">
               {ACCOUNT_LINKS.map((link) => (
@@ -112,7 +112,7 @@ export function Footer() {
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-[#d6cec2]">
               Always meet at public campus spots like the library or student center and inspect
-              items before paying. CampusCart charges zero commission.
+              items before paying. UniMart charges zero commission.
             </p>
             <div className="mt-4 flex flex-col gap-2">
               <a

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `${data.seller.name} – Seller`,
-    description: `Browse current and past listings from ${data.seller.name} on CampusCart.`,
+    description: `Browse current and past listings from ${data.seller.name} on UniMart.`,
   };
 }
 
@@ -39,7 +39,7 @@ export default async function SellerProfilePage({ params }) {
 
 function initials(name = "") {
   const parts = name.trim().split(/\s+/).filter(Boolean).slice(0, 2);
-  return parts.map((part) => part[0]?.toUpperCase()).join("") || "CC";
+  return parts.map((part) => part[0]?.toUpperCase()).join("") || "UM";
 }
 
 function SellerProfileContent({ data }) {
@@ -133,7 +133,7 @@ function SellerProfileContent({ data }) {
 
         <p className="mt-5 flex items-start gap-2 rounded-xl border border-[var(--color-border)]/60 bg-[var(--color-bg-warm-tint)] px-4 py-2.5 text-xs text-[var(--color-text-secondary)]">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-success)]" aria-hidden="true" />
-          Meet in a public campus spot and inspect items before paying. CampusCart does not
+          Meet in a public campus spot and inspect items before paying. UniMart does not
           process payments.
         </p>
       </header>

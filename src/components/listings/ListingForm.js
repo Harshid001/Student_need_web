@@ -360,7 +360,7 @@ export function ListingForm({ mode = "create", listing = null, assistEnabled = f
 
       {!isEdit && (
         <p className="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-3 text-xs text-[var(--color-text-secondary)]">
-          Buyers will see the name, email, and phone number saved on your CampusCart account.
+          Buyers will see the name, email, and phone number saved on your UniMart account.
         </p>
       )}
 

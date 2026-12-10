@@ -1,5 +1,5 @@
 /**
- * Thin client for the CampusCart REST API.
+ * Thin client for the UniMart REST API.
  * Every browser-side request goes through this module so error handling and
  * response unwrapping stay consistent.
  */

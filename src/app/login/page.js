@@ -6,7 +6,7 @@ import { getSellerSession } from "@/lib/session";
 
 export const metadata = {
   title: "Sign in",
-  description: "Sign in to your CampusCart account to list items and manage enquiries.",
+  description: "Sign in to your UniMart account to list items and manage enquiries.",
 };
 
 export default async function LoginPage({ searchParams }) {
@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }) {
             Welcome back
           </p>
           <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
-            Sign in to CampusCart
+            Sign in to UniMart
           </h1>
           <p className="mt-3 text-sm text-[var(--color-text-secondary)]">
             Manage your listings, saved shortlist, and buyer enquiries.

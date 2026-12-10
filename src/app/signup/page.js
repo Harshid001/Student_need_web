@@ -7,7 +7,7 @@ import { getSellerSession } from "@/lib/session";
 export const metadata = {
   title: "Create an account",
   description:
-    "Create a free CampusCart account to list items, save favourites, and manage buyer enquiries.",
+    "Create a free UniMart account to list items, save favourites, and manage buyer enquiries.",
 };
 
 export default async function SignupPage({ searchParams }) {
@@ -20,7 +20,7 @@ export default async function SignupPage({ searchParams }) {
       <div className="mx-auto max-w-md py-8 sm:py-14">
         <header className="mb-7 text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
-            Join CampusCart
+            Join UniMart
           </p>
           <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
             Create an account

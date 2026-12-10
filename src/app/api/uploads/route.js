@@ -16,7 +16,7 @@ function uploadBuffer(buffer, filename) {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
       {
-        folder: "campuscart/listings",
+        folder: "unimart/listings",
         resource_type: "image",
         public_id: undefined,
         filename_override: filename,
@@ -109,7 +109,7 @@ export const POST = withApi(async (request) => {
 
     return created({ urls }, urls.length === 1 ? "Image uploaded" : "Images uploaded");
   } catch (error) {
-    console.error("[CampusCart upload]", error);
+    console.error("[UniMart upload]", error);
     throw new ServiceError("The image could not be uploaded. Please try again.", {
       statusCode: 502,
       code: "UPLOAD_FAILED",

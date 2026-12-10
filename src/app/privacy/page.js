@@ -6,7 +6,7 @@ const UPDATED = "16 November 2026";
 export const metadata = {
   title: TITLE,
   description:
-    "How CampusCart stores listing details, enquiries, favourites, cookies, and uploaded photos.",
+    "How UniMart stores listing details, enquiries, favourites, cookies, and uploaded photos.",
 };
 
 export default function PrivacyPage() {
@@ -21,10 +21,10 @@ export default function PrivacyPage() {
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-[var(--color-text-secondary)]">
         <section>
           <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">
-            What CampusCart is
+            What UniMart is
           </h2>
           <p className="mt-2">
-            CampusCart is a student marketplace for buying, selling, giving away, and exchanging
+            UniMart is a student marketplace for buying, selling, giving away, and exchanging
             second-hand items. You need an account to publish listings or save favourites, and
             no payments are processed. This policy explains what information the service stores
             and why.
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">Cookies</h2>
           <p className="mt-2">
-            CampusCart uses one first-party session cookie. It is not used for advertising or
+            UniMart uses one first-party session cookie. It is not used for advertising or
             cross-site tracking.
           </p>
           <div className="mt-3 overflow-hidden rounded-lg border border-[var(--color-border)]">
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
               </thead>
               <tbody className="divide-y divide-[var(--color-border)]">
                 <tr>
-                  <td className="px-3 py-2 font-mono text-[11px]">cc_session</td>
+                  <td className="px-3 py-2 font-mono text-[11px]">um_session</td>
                   <td className="px-3 py-2">
                     A signed, HTTP-only session token that keeps you signed in so you can manage
                     your listings, saved items, and enquiries.
@@ -173,7 +173,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">Children</h2>
           <p className="mt-2">
-            CampusCart is intended for college and university students and is not directed at
+            UniMart is intended for college and university students and is not directed at
             children under 13. Do not create listings if you are not old enough to enter into an
             agreement for the item.
           </p>
@@ -200,7 +200,7 @@ export default function PrivacyPage() {
               rel="noopener noreferrer"
               className="font-medium text-[var(--color-primary)] underline underline-offset-2 hover:text-[var(--color-primary-hover)]"
             >
-              the CampusCart issue tracker
+              the UniMart issue tracker
             </a>
             {SITE.contactEmail ? (
               <>

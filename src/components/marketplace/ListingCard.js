@@ -113,7 +113,7 @@ export function ListingCard({ listing, priority = false, className }) {
             {sellerInitials(listing.seller?.name)}
           </span>
           <span className="truncate font-medium">
-            {listing.seller?.name ?? "CampusCart seller"}
+            {listing.seller?.name ?? "UniMart seller"}
           </span>
         </div>
       </div>

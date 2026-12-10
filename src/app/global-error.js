@@ -40,7 +40,7 @@ export default function GlobalError({ error: _error, reset }) {
           </div>
 
           <h1 style={{ marginTop: 24, fontSize: 28, letterSpacing: "-0.02em" }}>
-            CampusCart could not start
+            UniMart could not start
           </h1>
           <p style={{ marginTop: 12, color: "#5c544d", lineHeight: 1.6 }}>
             A critical error stopped the app from loading. Reload the page. If it

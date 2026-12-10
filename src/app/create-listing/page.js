@@ -24,7 +24,7 @@ export default async function CreateListingPage() {
       <div className="mx-auto max-w-3xl">
         <header className="mb-8 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 shadow-[var(--shadow-card)] sm:p-8">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-primary)]">
-            Sell on CampusCart
+            Sell on UniMart
           </p>
           <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
             List an item for campus

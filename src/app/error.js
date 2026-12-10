@@ -7,7 +7,7 @@ import { Button } from "@/components/common/Button";
 
 export default function ErrorBoundary({ error, reset }) {
   useEffect(() => {
-    console.error("[CampusCart] Unhandled route error", error);
+    console.error("[UniMart] Unhandled route error", error);
   }, [error]);
 
   return (

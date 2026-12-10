@@ -5,7 +5,7 @@ const UPDATED = "16 November 2026";
 
 export const metadata = {
   title: TITLE,
-  description: "The rules for buying, selling, giving away, and exchanging items on CampusCart.",
+  description: "The rules for buying, selling, giving away, and exchanging items on UniMart.",
 };
 
 export default function TermsPage() {
@@ -20,11 +20,11 @@ export default function TermsPage() {
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-[var(--color-text-secondary)]">
         <section>
           <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">
-            Using CampusCart
+            Using UniMart
           </h2>
           <p className="mt-2">
-            By using CampusCart, you agree to these terms. If you do not agree, do not use the
-            marketplace. CampusCart is a listing service for college and university students. It
+            By using UniMart, you agree to these terms. If you do not agree, do not use the
+            marketplace. UniMart is a listing service for college and university students. It
             does not buy, sell, ship, inspect, or deliver items, and it does not process payments.
           </p>
         </section>
@@ -35,7 +35,7 @@ export default function TermsPage() {
           </h2>
           <p className="mt-2">
             You must be old enough to enter into an agreement for the items you list or buy, and
-            you must be able to use the service lawfully in your location. If you use CampusCart
+            you must be able to use the service lawfully in your location. If you use UniMart
             on behalf of an organisation, you confirm you have authority to accept these terms
             for it.
           </p>
@@ -73,8 +73,8 @@ export default function TermsPage() {
             Buyers and sellers deal directly
           </h2>
           <p className="mt-2">
-            CampusCart only introduces people. Any agreement, payment, handover, exchange, or
-            dispute is between the buyer and the seller. CampusCart is not a party to it. Do not
+            UniMart only introduces people. Any agreement, payment, handover, exchange, or
+            dispute is between the buyer and the seller. UniMart is not a party to it. Do not
             send deposits or pay in advance without inspecting the item and confirming the
             seller. Meet in a public campus location.
           </p>
@@ -101,9 +101,9 @@ export default function TermsPage() {
           </h2>
           <p className="mt-2">
             You keep ownership of the text and photos you post. By publishing a listing, you give
-            CampusCart permission to store, display, resize, and share that content as needed to
+            UniMart permission to store, display, resize, and share that content as needed to
             run the marketplace. Do not post content that infringes someone else&apos;s rights.
-            The CampusCart name, design, and code remain the property of their respective owners.
+            The UniMart name, design, and code remain the property of their respective owners.
           </p>
         </section>
 
@@ -125,7 +125,7 @@ export default function TermsPage() {
           </h2>
           <p className="mt-2">
             The service is provided on an “as is” and “as available” basis. To the fullest extent
-            permitted by law, CampusCart makes no warranty about the accuracy of a listing, the
+            permitted by law, UniMart makes no warranty about the accuracy of a listing, the
             condition or legality of an item, the conduct of a buyer or seller, or uninterrupted
             availability of the service.
           </p>
@@ -136,7 +136,7 @@ export default function TermsPage() {
             Limitation of liability
           </h2>
           <p className="mt-2">
-            To the fullest extent permitted by law, CampusCart is not liable for indirect,
+            To the fullest extent permitted by law, UniMart is not liable for indirect,
             incidental, special, consequential, or punitive losses, or for loss of money,
             property, data, or opportunity arising from a transaction or from use of the service.
             Nothing in these terms limits a liability that cannot lawfully be limited.
@@ -148,7 +148,7 @@ export default function TermsPage() {
             Changes to the service or terms
           </h2>
           <p className="mt-2">
-            We may change, suspend, or discontinue parts of CampusCart, and we may update these
+            We may change, suspend, or discontinue parts of UniMart, and we may update these
             terms. The date at the top of this page shows the latest version. If you keep using
             the service after a change, you accept the updated terms.
           </p>
@@ -175,7 +175,7 @@ export default function TermsPage() {
               rel="noopener noreferrer"
               className="font-medium text-[var(--color-primary)] underline underline-offset-2 hover:text-[var(--color-primary-hover)]"
             >
-              the CampusCart issue tracker
+              the UniMart issue tracker
             </a>
             {SITE.contactEmail ? (
               <>

@@ -118,13 +118,13 @@ export function ShareListingButton({ url, title }) {
 
     const anchor = document.createElement("a");
     anchor.href = canvas.toDataURL("image/png");
-    anchor.download = `campuscart-${slugify(title)}.png`;
+    anchor.download = `unimart-${slugify(title)}.png`;
     anchor.click();
   }
 
   async function nativeShare() {
     try {
-      await navigator.share({ title, text: "Check out this listing on CampusCart", url });
+      await navigator.share({ title, text: "Check out this listing on UniMart", url });
     } catch (error) {
       if (error?.name !== "AbortError") {
         toast.error(error?.message || "Could not open the share sheet");

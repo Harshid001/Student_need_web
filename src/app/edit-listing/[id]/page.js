@@ -11,7 +11,7 @@ import { getListingById } from "@/services/listing.service";
 
 export const metadata = {
   title: "Edit listing",
-  description: "Update the details, price, or photos of your CampusCart listing.",
+  description: "Update the details, price, or photos of your UniMart listing.",
 };
 
 export default async function EditListingPage({ params }) {

@@ -248,7 +248,7 @@ export function ImageUploader({
       {showStudioPicker && (
         <div className="mt-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
           <p className="text-xs font-semibold text-[var(--color-text-primary)]">
-            CampusCart studio product gallery
+            UniMart studio product gallery
           </p>
           <p className="mt-0.5 text-[11px] text-[var(--color-text-secondary)]">
             Tap any photo to attach or remove it from your listing.

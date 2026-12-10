@@ -43,7 +43,7 @@ export async function createEnquiryResponseNotification(enquiry) {
       listing: enquiry.listing,
     });
   } catch (error) {
-    console.error("[CampusCart] Could not create enquiry-response notification", error?.message);
+    console.error("[UniMart] Could not create enquiry-response notification", error?.message);
     return null;
   }
 }

@@ -13,7 +13,7 @@ import { getSellerSession } from "@/lib/session";
 
 export const metadata = {
   title: "Saved listings",
-  description: "Listings you have saved to your CampusCart account.",
+  description: "Listings you have saved to your UniMart account.",
 };
 
 export default async function FavoritesPage() {
@@ -32,7 +32,7 @@ export default async function FavoritesPage() {
           Saved listings
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[var(--color-text-secondary)] sm:text-base">
-          Items you have saved to your CampusCart account. They follow you across devices until
+          Items you have saved to your UniMart account. They follow you across devices until
           you remove them.
         </p>
       </header>

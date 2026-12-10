@@ -1,8 +1,8 @@
-﻿# CampusCart
+# UniMart
 
 A peer-to-peer student second-hand marketplace built with **Next.js 16 (App Router, Cache Components, Turbopack)**, **React 19**, **Tailwind CSS v4**, and **MongoDB / Mongoose**.
 
-Designed in a **Warm Editorial Campus** system (`#fbf8f3` warm alabaster, `#1e1b18` charcoal ink, `#b84a2e` burnt terracotta, `#e69f2c` marigold amber; `Fraunces` display, `Plus Jakarta Sans` UI, and `JetBrains Mono` accents), CampusCart helps students buy, sell, give away, and swap textbooks, electronics, dorm furniture, stationery, and everyday campus essentials directly on campus with zero commission.
+Designed in a **Warm Editorial Campus** system (`#fbf8f3` warm alabaster, `#1e1b18` charcoal ink, `#b84a2e` burnt terracotta, `#e69f2c` marigold amber; `Fraunces` display, `Plus Jakarta Sans` UI, and `JetBrains Mono` accents), UniMart helps students buy, sell, give away, and swap textbooks, electronics, dorm furniture, stationery, and everyday campus essentials directly on campus with zero commission.
 
 ---
 
@@ -16,11 +16,11 @@ Designed in a **Warm Editorial Campus** system (`#fbf8f3` warm alabaster, `#1e1b
 
 ### Listings, Studio Photos & AI Assist (`/create-listing`, `/edit-listing/[id]`)
 - **Flexible Listing Types**: Supports `For Sale` (with `₹` pricing), `Free` (`₹0`), and `Exchange` (swap description).
-- **Hybrid Image Uploader (`ImageUploader`)**: Upload up to 5 photos (JPG/PNG/WebP, max 5 MB) directly to **Cloudinary** via `/api/uploads`, or choose from the built-in **CampusCart studio product gallery** (`public/images/products/*.jpg`) with one click.
+- **Hybrid Image Uploader (`ImageUploader`)**: Upload up to 5 photos (JPG/PNG/WebP, max 5 MB) directly to **Cloudinary** via `/api/uploads`, or choose from the built-in **UniMart studio product gallery** (`public/images/products/*.jpg`) with one click.
 - **Optional AI Listing Assist (`/api/listings/assist`)**: Signed-in sellers can generate item descriptions or auto-suggest categories via **OpenRouter** (`Generate with AI` / `AI suggest`); automatically disables cleanly when `OPENROUTER_API_KEY` is unset.
 
 ### Accounts, Shortlist, Enquiries & Seller Dashboard
-- **Session Auth (`/login`, `/signup`)**: Email/password accounts with `scrypt` password hashing (`node:crypto`) and HTTP-only HMAC-signed `cc_session` cookies (30-day expiry) validated in `src/proxy.js` and server session helpers.
+- **Session Auth (`/login`, `/signup`)**: Email/password accounts with `scrypt` password hashing (`node:crypto`) and HTTP-only HMAC-signed `um_session` cookies (30-day expiry) validated in `src/proxy.js` and server session helpers.
 - **Buyer Shortlist & Inbox (`/favorites`, `/enquiries`)**: Account-scoped saved listings and outgoing buyer enquiries showing status (`Pending`, `Accepted`, `Rejected`, `Closed`), offer amount, seller responses, and unread navbar notification badges (`/api/notifications`).
 - **Seller Workspace (`/dashboard/*`)**:
   - `/dashboard` — summary metrics and recent listings/enquiries
@@ -32,13 +32,13 @@ Designed in a **Warm Editorial Campus** system (`#fbf8f3` warm alabaster, `#1e1b
 
 ## Curated Product Photos & Demo Fallback
 
-CampusCart ships with 10 curated studio photographs in `public/images/products/` (`hero-campus.jpg`, `macbook-laptop.jpg`, `headphones-audio.jpg`, `scientific-calculator.jpg`, `textbook-stack.jpg`, `study-chair-desk.jpg`, `brass-desk-lamp.jpg`, `stationery-kit.jpg`, `campus-bicycle.jpg`, `ceramic-kettle-dorm.jpg`) wired through:
+UniMart ships with 10 curated studio photographs in `public/images/products/` (`hero-campus.jpg`, `macbook-laptop.jpg`, `headphones-audio.jpg`, `scientific-calculator.jpg`, `textbook-stack.jpg`, `study-chair-desk.jpg`, `brass-desk-lamp.jpg`, `stationery-kit.jpg`, `campus-bicycle.jpg`, `ceramic-kettle-dorm.jpg`) wired through:
 
 - `src/lib/curated-photos.js` — client-safe image list, category cover mapping, and title/category photo matcher.
 - `src/lib/sample-catalog.js` — 9-item curated campus catalog across all 5 categories (`Books`, `Electronics`, `Furniture`, `Stationery`, `Other`) and 4 demo sellers.
 - **Automatic Preview Mode**: When `MONGODB_URI` is not configured, public read helpers in `src/lib/data.js` serve the curated catalog with full search, filter, sort, and pagination support so the UI previews and builds cleanly out of the box.
 - **MongoDB Seeding & Photo Refresh (`scripts/seed-products.mjs`)**: Once `MONGODB_URI` is configured in `.env.local`, use:
-  - `npm run seed` — seeds the 4 demo student accounts (password: `CampusCart@2026`) and 9 curated listings (`--reset` updates existing seeded records).
+  - `npm run seed` — seeds the 4 demo student accounts (password: `UniMart@2026`) and 9 curated listings (`--reset` updates existing seeded records).
   - `npm run refresh-photos` — updates existing listings in MongoDB to use matching curated `/images/products/*.jpg` photos based on item name and category.
 
 ---
@@ -119,9 +119,9 @@ Copy `.env.example` to `.env.local`:
 | --- | --- | --- |
 | `NEXT_PUBLIC_APP_URL` | Yes | Public origin for canonical metadata, QR links, sitemap, and robots (`http://localhost:3000` locally) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | No | Optional support email shown in the footer and legal pages |
-| `SESSION_SECRET` | Yes in prod | Signs HTTP-only `cc_session` cookies (app refuses to start in production without it) |
+| `SESSION_SECRET` | Yes in prod | Signs HTTP-only `um_session` cookies (app refuses to start in production without it) |
 | `MONGODB_URI` | For DB | MongoDB Atlas or local connection string (omit for local catalog preview mode) |
-| `MONGODB_DB` | No | Database name (defaults to `campus_cart`) |
+| `MONGODB_DB` | No | Database name (defaults to `uni_mart`) |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | For uploads | Enables Cloudinary photo uploads in `/api/uploads` (returns `503` with a clear message if unset) |
 | `OPENROUTER_API_KEY` | Optional | Enables AI listing assist buttons |
 | `OPENROUTER_MODEL` | Optional | OpenRouter model ID (defaults to `baidu/ernie-5.5-flash-preview:free`) |

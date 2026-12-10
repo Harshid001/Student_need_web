@@ -139,14 +139,14 @@ export function Navbar({ user = null, unread = 0 }) {
         <Link
           href="/"
           className="group flex items-center gap-2.5 cursor-pointer"
-          aria-label="CampusCart Home"
+          aria-label="UniMart Home"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-ink)] text-[var(--color-accent)] shadow-[var(--shadow-xs)] transition-transform duration-200 group-hover:scale-105">
             <ShoppingBag className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="flex flex-col">
             <span className="font-editorial text-xl font-semibold tracking-tight text-[var(--color-text-primary)] leading-none">
-              Campus<span className="text-[var(--color-primary)]">Cart</span>
+              Uni<span className="text-[var(--color-primary)]">Mart</span>
             </span>
             <span className="hidden text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)] sm:block mt-1">
               Student Exchange

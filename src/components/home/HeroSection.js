@@ -132,7 +132,7 @@ export function HeroSection({
             <div className="col-span-12 sm:col-span-8 relative aspect-[4/4.4] overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] shadow-[var(--shadow-xl)]">
               <Image
                 src={displayHeroImage}
-                alt="Curated student study desk essentials available on CampusCart"
+                alt="Curated student study desk essentials available on UniMart"
                 fill
                 priority
                 sizes="(max-width: 1024px) 92vw, 380px"

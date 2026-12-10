@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 
-export const SESSION_COOKIE = "cc_session";
+export const SESSION_COOKIE = "um_session";
 
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -10,7 +10,7 @@ export function getSessionSecret() {
   if (isProduction) {
     throw new Error("SESSION_SECRET must be set in production");
   }
-  return "campuscart-local-development-secret";
+  return "unimart-local-development-secret";
 }
 
 function sign(payload) {

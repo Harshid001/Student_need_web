@@ -15,7 +15,7 @@ import { ListingGrid } from "@/components/marketplace/ListingGrid";
 import { getHomeData } from "@/lib/data";
 
 export const metadata = {
-  title: { absolute: "CampusCart – Student Second-Hand Marketplace" },
+  title: { absolute: "UniMart – Student Second-Hand Marketplace" },
   description:
     "Buy, sell, give away, or swap second-hand textbooks, electronics, furniture, and hostel essentials with students on your campus.",
 };

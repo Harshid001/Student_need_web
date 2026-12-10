@@ -2,8 +2,8 @@ import { SITE } from "@/config/site";
 
 export default function manifest() {
   return {
-    name: "CampusCart – Student Second-Hand Marketplace",
-    short_name: "CampusCart",
+    name: "UniMart – Student Second-Hand Marketplace",
+    short_name: "UniMart",
     description: SITE.description,
     start_url: "/",
     display: "standalone",

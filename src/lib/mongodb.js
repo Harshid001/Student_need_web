@@ -1,7 +1,7 @@
-﻿import mongoose from "mongoose";
+import mongoose from "mongoose";
 
 const MONGODB_URI = process.env.MONGODB_URI;
-const MONGODB_DB = process.env.MONGODB_DB || "campus_cart";
+const MONGODB_DB = process.env.MONGODB_DB || "uni_mart";
 
 /**
  * Cached connection for serverless + Next.js dev hot reload.

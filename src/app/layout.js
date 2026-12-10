@@ -27,11 +27,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "CampusCart – Student Second-Hand Marketplace",
-    template: "%s | CampusCart",
+    default: "UniMart – Student Second-Hand Marketplace",
+    template: "%s | UniMart",
   },
   description:
-    "CampusCart is a student-focused marketplace for buying, selling, giving away, and exchanging second-hand products. Good finds. Better prices. Campus connected.",
+    "UniMart is a student-focused marketplace for buying, selling, giving away, and exchanging second-hand products. Good finds. Better prices. Campus connected.",
   applicationName: SITE.name,
   manifest: "/manifest.webmanifest",
   keywords: [
@@ -55,7 +55,7 @@ export const metadata = {
     type: "website",
     siteName: SITE.name,
     locale: "en_IN",
-    title: "CampusCart – Student Second-Hand Marketplace",
+    title: "UniMart – Student Second-Hand Marketplace",
     description:
       "Buy, sell, give away, or swap second-hand textbooks, electronics, furniture, and hostel essentials with students nearby.",
     images: [
@@ -63,13 +63,13 @@ export const metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "CampusCart – a student marketplace for second-hand campus essentials",
+        alt: "UniMart – a student marketplace for second-hand campus essentials",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CampusCart – Student Second-Hand Marketplace",
+    title: "UniMart – Student Second-Hand Marketplace",
     description:
       "Buy, sell, give away, or swap second-hand textbooks, electronics, furniture, and hostel essentials with students nearby.",
     images: ["/og.png"],

@@ -29,7 +29,7 @@ export function HowItWorks() {
       <PageContainer className="py-14 sm:py-20">
         <SectionHeading
           eyebrow="Simple workflow"
-          title="How CampusCart works"
+          title="How UniMart works"
           subtitle="Three straightforward steps between you and a lighter, smarter semester."
         />
 
